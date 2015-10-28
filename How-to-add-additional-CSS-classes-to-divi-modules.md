@@ -1,7 +1,7 @@
 In case you'll need to add some custom changes only for certain divi modules you'll need to add additional css classes. You can add css classes for the following items:
 
-- Divi Section
-- Divi Row
+- Divi Sections
+- Divi Rows
 - Divi Modules
 
 Check the following screenshots to see how to add additional css classes for different divi items.
