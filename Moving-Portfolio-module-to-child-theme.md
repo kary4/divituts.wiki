@@ -373,3 +373,6 @@ function divi_child_theme_setup() {
 }
 
 add_action( 'wp', 'divi_child_theme_setup', 9999 );
+```
+
+Now you can modify the code in the cfwpm.php file the way you like.
