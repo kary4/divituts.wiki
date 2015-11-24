@@ -243,6 +243,7 @@ class ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 		return $output;
 	}
 }
+```
 
 3. Next in the functions.php of your child theme, add this code:
 ```
