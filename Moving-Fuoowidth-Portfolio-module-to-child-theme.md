@@ -245,7 +245,7 @@ class ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 }
 ```
 
-3. Next in the functions.php of your child theme, add this code:
+Next in the functions.php of your child theme, add this code:
 ```
 function divi_child_theme_setup() {
     if ( ! class_exists('ET_Builder_Module') ) {
