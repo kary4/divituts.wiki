@@ -254,7 +254,7 @@ function divi_child_theme_setup() {
 
     get_template_part( 'custom-modules/cfwpm' );
 
-    $cfwpm = new Custom_ET_Builder_Module_Portfolio();
+    $cfwpm = new Custom_ET_Builder_Module_Fullwidth_Portfolio();
 
     remove_shortcode( 'et_pb_fullwidth_portfolio' );
 
