@@ -6,7 +6,7 @@ Firstly you need to redefine the blog module in child theme and then you can add
 
 ```
 <?php
-class ET_Builder_Module_Blog extends ET_Builder_Module {
+class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 	function init() {
 		$this->name = __( 'Blog', 'et_builder' );
 		$this->slug = 'et_pb_blog';
