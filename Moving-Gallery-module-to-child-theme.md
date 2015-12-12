@@ -5,7 +5,8 @@ Firstly you need to redefine the Gallery module in child theme and then you can 
 2. In custom-modules, please create a new file called cfwpm.php and paste this code inside:
 
 ```
-<?phpclass ET_Builder_Module_Gallery extends ET_Builder_Module {
+<?php
+class Custom_ET_Builder_Module_Gallery extends ET_Builder_Module {
 	function init() {
 		$this->name       = __( 'Gallery', 'et_builder' );
 		$this->slug       = 'et_pb_gallery';
