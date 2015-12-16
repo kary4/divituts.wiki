@@ -265,4 +265,11 @@ function divi_child_theme_setup() {
 add_action( 'wp', 'divi_child_theme_setup', 9999 );
 ```
 
-Now you can modify the code in the cfwpm.php file the way you like.
+Now you can modify the code in the cfwpm.php file the way you like. For example if you want to modify the default thumbnail size then modify this code
+```
+$width = 320;
+```
+and this one
+```
+$height = 241;
+```
