@@ -6,7 +6,7 @@ Firstly you need to redefine the fullwidth portfolio module in child theme and t
 
 ```
 <?php
-class ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
+class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 	function init() {
 		$this->name       = __( 'Fullwidth Portfolio', 'et_builder' );
 		$this->slug       = 'et_pb_fullwidth_portfolio';
