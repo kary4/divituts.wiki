@@ -337,8 +337,7 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				<?php if ( 'on' === $show_title ) : ?>
 					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 				<?php endif; ?>
-				<span class="my-author"><?php the_author();?></span>
-
+				
 				<?php if ( 'on' === $show_categories ) : ?>
 					<p class="post-meta"><?php echo get_the_term_list( get_the_ID(), 'project_category', '', ', ' ); ?></p>
 				<?php endif; ?>
