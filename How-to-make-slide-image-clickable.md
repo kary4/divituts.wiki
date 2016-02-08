@@ -1,8 +1,8 @@
 1. Open up footer.php file and right after
-[quote]<?php wp_footer(); ?>[/quote]
+```<?php wp_footer(); ?>```
 add this code
 
-[quote]
+```
 
 <script>
 
@@ -22,5 +22,5 @@ jQuery('.et_pb_slide').each(function () {
 
 </script>
 
-[/quote]
+```
 
