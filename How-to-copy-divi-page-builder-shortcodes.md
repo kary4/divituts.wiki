@@ -9,3 +9,8 @@ Here is the process:
 Now you can copy the shortcodes and use theme as shortcodes. If you use Divi page builder plugin, don't forget to deactivate the plugin. 
 Check a video tutorial below
 http://youtu.be/tIXxdYeyTHo?hd=1
+
+If you need to add the generated shortcodes to the theme files, for ex. to the index.php file that generates category/index pages in ET templates then just put the generated shortcodes into the following function:
+```
+<?php echo do_shortcode('[ADD DIVI SHORTCODES HERE]');?>
+```
