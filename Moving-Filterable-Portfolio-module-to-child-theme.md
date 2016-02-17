@@ -425,14 +425,17 @@ add_action( 'wp', 'divi_child_theme_setup', 9999 );
 ```
 
 ## How to open Filterable images via lightbox
+
 Just search for this code in the code above
+
 ```
 if ( '' !== $thumb ) : ?>
-						<a href="<?php the_permalink(); ?>">```
+<a href="<?php the_permalink(); ?>">
+```
 
 and replace it with
 
 ```
 if ( '' !== $thumb ) : ?>
-						<a href="<?php echo ($thumb); ?>" class="et_pb_lightbox_image">
+<a href="<?php echo ($thumb); ?>" class="et_pb_lightbox_image">
 ```
