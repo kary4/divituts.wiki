@@ -424,14 +424,15 @@ function divi_child_theme_setup() {
 add_action( 'wp', 'divi_child_theme_setup', 9999 );
 ```
 
-Now you can modify the code in the cfwpm.php file the way you like. For ex. if you need to modify the default thumbnail size then modify this code
+## How to open Filterable images via lightbox
+Just search for this code in the code above
 ```
+if ( '' !== $thumb ) : ?>
+						<a href="<?php the_permalink(); ?>">```
 
-$width = 'on' === $fullwidth ?  1080 : 400;
-					$width = (int) apply_filters( 'et_pb_portfolio_image_width', $width );
-
-					$height = 'on' === $fullwidth ?  9999 : 284;
+and replace it with
 
 ```
-
-change the values 400 and 284
+if ( '' !== $thumb ) : ?>
+						<a href="<?php echo ($thumb); ?>" class="et_pb_lightbox_image">
+```
