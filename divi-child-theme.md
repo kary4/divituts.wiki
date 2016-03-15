@@ -1,0 +1,2 @@
+here you can download and install divi-child-theme.
+Please notice that it's not an official plugin. This is a plugin that helps you to re-declare the divi modules via child theme and modify them the way you like.
