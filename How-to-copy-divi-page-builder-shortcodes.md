@@ -14,3 +14,6 @@ If you need to add the generated shortcodes to the theme files, for ex. to the i
 ```
 <?php echo do_shortcode('[ADD DIVI SHORTCODES HERE]');?>
 ```
+
+And another solution: you can enable the default WordPress editor to see the added divi module shortcodes and copy/paste theme. Here is another tutorial
+https://www.youtube.com/watch?v=VLFh-Gx73ro&feature=youtu.be&hd=1
