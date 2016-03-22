@@ -273,3 +273,9 @@ and this one
 ```
 $height = 241;
 ```
+
+if you want to open the images using lighbox effect then replace this line
+```
+<a href="<?php esc_url( the_permalink() ); ?>">
+```
+with
