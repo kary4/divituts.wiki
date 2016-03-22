@@ -276,6 +276,9 @@ $height = 241;
 
 if you want to open the images using lighbox effect then replace this line
 ```
-<a href="<?php esc_url( the_permalink() ); ?>">
+ <a href="<?php the_permalink(); ?>">
 ```
 with
+```
+ <a href="<?php echo ($thumb_src); ?>" class="et_pb_lightbox_image">
+```
