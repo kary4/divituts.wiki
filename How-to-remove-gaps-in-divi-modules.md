@@ -2,7 +2,7 @@ By default divi sections and rows have top and bottom padding. But if you don't 
 
 For Sections:
 
-![section settings](http://imgur.com/dgfxnUq)
+![section settings](http://i.imgur.com/dgfxnUq.png)
 
 
 
