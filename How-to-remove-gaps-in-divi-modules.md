@@ -9,4 +9,4 @@ For Sections:
 
 For Rows
 
-![Row settings](http://imgur.com/z7A3z0u)
+![Row settings](http://i.imgur.com/z7A3z0u.png)
