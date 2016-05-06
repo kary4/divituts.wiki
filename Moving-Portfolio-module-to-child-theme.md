@@ -375,4 +375,21 @@ function divi_child_theme_setup() {
 add_action( 'wp', 'divi_child_theme_setup', 9999 );
 ```
 
-Now you can modify the code in the cfwpm.php file the way you like.
+Now you can modify the code in the cfwpm.php file the way you like. For ex. if you want to add excerpts when you hover over the portfolio items then replace this code
+
+```
+printf( '<span class="et_overlay%1$s"%2$s></span>',
+								( '' !== $hover_icon ? ' et_pb_inline_icon' : '' ),
+								$data_icon
+							);
+```
+
+with
+
+```
+printf( '<span class="et_overlay%1$s"%2$s>%3$s</span>',
+								( '' !== $hover_icon ? ' et_pb_inline_icon' : '' ),
+								$data_icon,
+								get_the_content()
+							);
+``` 
