@@ -393,3 +393,21 @@ printf( '<span class="et_overlay%1$s"%2$s>%3$s</span>',
 								get_the_content()
 							);
 ``` 
+
+or if you need to modify the main query and display the project by alphabetical order then search for this line
+```
+$args = array(
+            'posts_per_page' => (int) $posts_number,
+            'post_type'      => 'project',
+        );
+```
+and replace it with
+```
+$args = array(
+            'posts_per_page' => (int) $posts_number,
+            'post_type'      => 'project',
+            'orderby' => 'title',
+            'order'      => 'ASC',
+
+        );
+```
