@@ -563,4 +563,11 @@ function divi_child_theme_setup() {
 add_action( 'wp', 'divi_child_theme_setup', 9999 );
 ```
 
-Now you can modify the code in the cfwpm.php file the way you like.
+Now you can modify the code in the cfwpm.php file the way you like. For ex. to order the post items alphabetically replace this code
+```
+  $args = array( 'posts_per_page' => (int) $posts_number );
+```
+with
+```
+  $args = array( 'posts_per_page' => (int) $posts_number, 'order'='ASC' );
+```
