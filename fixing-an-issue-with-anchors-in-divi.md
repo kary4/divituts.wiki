@@ -34,7 +34,8 @@ function et_maybe_add_scroll_to_anchor_fix() {
 
 2. Open up js/custom.js file and on line 588 right after
 ```
-et_fix_page_container_position();```
+et_fix_page_container_position();
+```
 add this code
 ```
 if ( window.hasOwnProperty( 'et_location_hash' ) && '' !== window.et_location_hash ) {
