@@ -6,6 +6,7 @@ add_action( 'wp_head', 'et_add_viewport_meta' );
 ```
 add
 ```
+
 function et_maybe_add_scroll_to_anchor_fix() {
 	$option_name   = 'divi_scroll_to_anchor_fix';
 	$theme_options = get_option( 'et_divi' );
@@ -26,7 +27,7 @@ function et_maybe_add_scroll_to_anchor_fix() {
 		</script>';
 	}
 }
-add_action( 'wp_head', 'et_maybe_add_scroll_to_anchor_fix', 99 );
+add_action( 'wp_head', 'et_maybe_add_scroll_to_anchor_fix', 9 );
 ```
 
 2. Open up js/custom.js file and on line 588 right after
@@ -52,7 +53,7 @@ function et_page_load_scroll_to_anchor() {
 
 			// Allow the header sizing functions enough time to finish before scrolling the page
 			setTimeout(function() {
-				et_pb_smooth_scroll( $target, false, speed, 'ease-in-out');
+				et_pb_smooth_scroll( $target, false, speed, 'swing');
 
 				// During the page scroll animation the header's height might change.
 				// Do the scroll animation again to ensure its accuracy.
@@ -85,11 +86,11 @@ if ( window.hasOwnProperty( 'et_location_hash' ) && '' !== window.et_location_ha
 add
 ```
 array( "name" => esc_html__("Alternative scroll-to-anchor method", $themename),
- 				"id" => $shortname."_scroll_to_anchor_fix",
- 				"type" => "checkbox2",
- 				"std" => "false",
- 				"desc" => esc_html__("Sometimes when using the CSS ID of a section to link directly to it from another page, the page's final scroll position can be inaccurate. Enable this option to use an alternative method for scrolling to anchors which can be more accurate than the default method in some cases.", $themename)
- 			),
+				"id" => $shortname."_scroll_to_anchor_fix",
+				"type" => "checkbox2",
+				"std" => "false",
+				"desc" => esc_html__("Sometimes when using the CSS ID of a section to link directly to it from another page, the page's final scroll position can be inaccurate. Enable this option to use an alternative method for scrolling to anchors which can be more accurate than the default method in some cases.", $themename)
+			),
 ```
 
-So, no you can go to the wp admin>divi>theme options>navigation>general settings and enable the Alternative scroll-to-anchor method option
+So, no you can go to the wp admin>divi>theme options>navigation>general settings and enable the Alternative scroll-to-anchor method option.
