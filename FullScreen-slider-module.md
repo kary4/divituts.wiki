@@ -1,5 +1,6 @@
 Open up footer.php file and right after
-```<?php wp_footer(); ?>
+```
+<?php wp_footer(); ?>
 ```
 add this code
 
