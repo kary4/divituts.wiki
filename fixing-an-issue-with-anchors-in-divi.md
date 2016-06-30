@@ -1,6 +1,6 @@
 Try to implement the following temporary fix:
 
-1. Open up function.php file and right after
+Open up function.php file and right after
 ```
 add_action( 'wp_head', 'et_add_viewport_meta' );
 ```
@@ -30,7 +30,7 @@ function et_maybe_add_scroll_to_anchor_fix() {
 add_action( 'wp_head', 'et_maybe_add_scroll_to_anchor_fix', 9 );
 ```
 
-2. Open up js/custom.js file and on line 588 right after
+Next open up js/custom.js file and on line 588 right after
 ```
 et_fix_page_container_position();
 ```
@@ -65,7 +65,7 @@ function et_page_load_scroll_to_anchor() {
 		}
 ```
 
-4. In the same file right after
+Then in the same file right after
 
 ```
 et_fix_page_container_position();
@@ -78,7 +78,7 @@ if ( window.hasOwnProperty( 'et_location_hash' ) && '' !== window.et_location_ha
 			}
 ```
 
-4. And finally open up option_divi.php file and right after
+And finally open up option_divi.php file and right after
 ```
 "desc" => esc_html__("In some cases users will want to create parent categories or links as placeholders to hold a list of child links or categories. In this case it is not desirable to have the parent links lead anywhere, but instead merely serve an organizational function. Enabling this options will remove the links from all parent pages/categories so that they don't lead anywhere when clicked.",$themename)
 ),
