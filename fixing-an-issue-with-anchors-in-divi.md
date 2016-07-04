@@ -30,7 +30,7 @@ function et_maybe_add_scroll_to_anchor_fix() {
 add_action( 'wp_head', 'et_maybe_add_scroll_to_anchor_fix', 9 );
 ```
 
-Next open up js/custom.js file and on line 588 right after
+Next open up js/custom.js file and on line 588 right before
 ```
 et_fix_page_container_position();
 ```
