@@ -26,7 +26,7 @@ jQuery('#catalogmenu').removeClass('fixed');
 </script>
 ```
 
-2. Add the following code to the Custom CSS field in ePanel 
+next add the following code to the Custom CSS field in ePanel 
 ```
 #catalogmenu.fixed {
     position: fixed;
