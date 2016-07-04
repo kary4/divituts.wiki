@@ -78,7 +78,7 @@ if ( window.hasOwnProperty( 'et_location_hash' ) && '' !== window.et_location_ha
 			}
 ```
 
-And finally open up option_divi.php file and right after
+And finally open up options_divi.php file and right after
 ```
 "desc" => esc_html__("In some cases users will want to create parent categories or links as placeholders to hold a list of child links or categories. In this case it is not desirable to have the parent links lead anywhere, but instead merely serve an organizational function. Enabling this options will remove the links from all parent pages/categories so that they don't lead anywhere when clicked.",$themename)
 ),
