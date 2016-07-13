@@ -411,3 +411,12 @@ $args = array(
 
         );
 ```
+
+If you want to add Excerpts to the portfolio items then right before:
+```
+	</div> <!-- .et_pb_portfolio_item -->
+```
+add
+```
+<?php the_excerpt();?>
+```
