@@ -1,2 +1,6 @@
-here you can download and install divi-child-theme.
-Please notice that it's not an official plugin. This is a plugin that helps you to re-declare the divi modules via child theme and modify them the way you like.
+If you need to install child theme for Divi or extra theme you can download the archives right below. Child theme allows you to customize your themes and keep the changes when you reinstall/update the original (parent) theme.
+
+Divi child theme:
+[Divi child theme](https://www.dropbox.com/s/0k34lrbj61eacuq/ChildThemeDivi.zip?dl=0)
+
+When you download this file please go to the wp admin>appearance>themes and install the archive file. Then activate the installed child theme. That's it.
