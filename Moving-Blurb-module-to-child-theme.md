@@ -1,5 +1,5 @@
-If you want to add some custom features to your blog module and you don't want to lose the changes when you update/reinstall then you need to use child theme. 
-Firstly you need to redefine the blog module in child theme and then you can add any changes to the blog module. Here are the steps you need to follow to move blog module to child theme
+If you want to add some custom features to your blurb module and you don't want to lose the changes when you update/reinstall then you need to use child theme. 
+Firstly you need to redefine the blurb module in child theme and then you can add any changes to the blurb module. Here are the steps you need to follow to move blurb module to child theme
 
 1. Create a new folder inside your child theme, called custom-modules.
 2. In custom-modules, please create a new file called cfwpm.php and paste this code inside:
