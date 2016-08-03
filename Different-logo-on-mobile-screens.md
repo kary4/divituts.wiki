@@ -2,7 +2,7 @@ Open up footer.php file and right after
 [quote]<?php wp_footer(); ?>[/quote]
 add this code
 
-[quote]
+```
 
 <script>
 
@@ -34,5 +34,5 @@ replace_logo_small_screens ();
 
 </script>
 
-[/quote]
+```
 let me know the result   
