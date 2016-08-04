@@ -6,7 +6,7 @@ Firstly you need to redefine the blurb module in child theme and then you can ad
 
 ```
 <?php
-class ET_Builder_Module_Blurb extends ET_Builder_Module {
+class Custom_ET_Builder_Module_Blurb extends ET_Builder_Module {
 	function init() {
 		$this->name = esc_html__( 'Blurb', 'et_builder' );
 		$this->slug = 'et_pb_blurb';
