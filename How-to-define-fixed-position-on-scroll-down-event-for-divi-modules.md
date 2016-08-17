@@ -1,4 +1,4 @@
-Firstly you need to add an additional css class to the section/row/module that you want to catch for fixed position. For ex. add **_fixed-position_**. Then add the following code to the Wp admin>Divi>Theme options>Integration>
+Firstly you need to add an additional css class to the section/row/module that you want to catch for fixed position. For ex. add **_stick-module_**. Then add the following code to the Wp admin>Divi>Theme options>Integration>Add code to the <head> of your blog option:
 
 
 ```
@@ -10,11 +10,11 @@ jQuery(window).scroll(function(){
 
 if (jQuery(this).scrollTop()>200) {
 
-jQuery('.fixed-position').addClass('fixed');
+jQuery('.stick-module').addClass('fixed');
 
 } else {
 
-jQuery('.fixed-position').removeClass('fixed');
+jQuery('.stick-module').removeClass('fixed');
 
 }
 
@@ -27,7 +27,7 @@ jQuery('.fixed-position').removeClass('fixed');
 
 Next add the following code to the Custom CSS field in ePanel 
 ```
-.fixed-module.fixed {
+.stick-module.fixed {
     position: fixed;
     top: 90px;
     z-index: 99999999;
