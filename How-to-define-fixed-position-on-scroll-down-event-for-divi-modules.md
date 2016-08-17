@@ -39,7 +39,6 @@ Next add the following code to the Custom CSS field in ePanel
     position: fixed;
     top: 90px;
     z-index: 99999999;
-    width: 100%;
-}
+ }
 ```
 Now you can use **_stick-module_** class for any module that you want to be fixed position when you scroll down your pages. 
