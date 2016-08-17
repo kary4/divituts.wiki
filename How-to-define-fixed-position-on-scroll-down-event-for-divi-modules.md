@@ -1,3 +1,4 @@
+Firstly you need to add an additional css class to the section/row/module that you want to catch for fixed position. For ex. add **_fixed-module_**
 Open up footer.php file and right after
 ```<?php wp_footer(); ?>```
 add this code
