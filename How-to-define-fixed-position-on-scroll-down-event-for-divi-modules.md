@@ -5,6 +5,7 @@ Firstly you need to add an additional css class to the section/row/module that y
 <script>
 
 jQuery( document ).ready(function() {
+
 jQuery(window).scroll(function(){
 
   if (jQuery(this).scrollTop()>200) {
