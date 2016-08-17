@@ -12,7 +12,7 @@ jQuery(window).scroll(function(){
 
     jQuery('.stick-module').each(function(){
       
-      let stWidth = jQuery('this').width();
+      let stWidth = jQuery(this).width();
     
       jQuery(this).addClass('fixed');
       
