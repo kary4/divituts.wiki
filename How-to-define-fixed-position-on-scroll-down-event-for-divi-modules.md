@@ -1,7 +1,5 @@
-Firstly you need to add an additional css class to the section/row/module that you want to catch for fixed position. For ex. add **_fixed-module_**
-Open up footer.php file and right after
-```<?php wp_footer(); ?>```
-add this code
+Firstly you need to add an additional css class to the section/row/module that you want to catch for fixed position. For ex. add **_fixed-position_**. Then add the following code to the Wp admin>Divi>Theme options>Integration>
+
 
 ```
 <script>
@@ -12,11 +10,11 @@ jQuery(window).scroll(function(){
 
 if (jQuery(this).scrollTop()>200) {
 
-jQuery('#catalogmenu').addClass('fixed');
+jQuery('.fixed-position').addClass('fixed');
 
 } else {
 
-jQuery('#catalogmenu').removeClass('fixed');
+jQuery('.fixed-position').removeClass('fixed');
 
 }
 
@@ -27,12 +25,12 @@ jQuery('#catalogmenu').removeClass('fixed');
 </script>
 ```
 
-next add the following code to the Custom CSS field in ePanel 
+Next add the following code to the Custom CSS field in ePanel 
 ```
-#catalogmenu.fixed {
+.fixed-module.fixed {
     position: fixed;
     top: 90px;
-    z-index: 9999999999999999;
+    z-index: 99999999;
     width: 100%;
 }
 ```
