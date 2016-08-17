@@ -5,18 +5,25 @@ Firstly you need to add an additional css class to the section/row/module that y
 <script>
 
 jQuery( document ).ready(function() {
-
 jQuery(window).scroll(function(){
 
-if (jQuery(this).scrollTop()>200) {
+  if (jQuery(this).scrollTop()>200) {
 
-jQuery('.stick-module').addClass('fixed');
+    jQuery('.stick-module').each(function(){
+      
+      let stWidth = jQuery('.stick-module').width();
+    
+      jQuery(this).addClass('fixed');
+      
+      jQuery('.stick-module.fixed').width(stWidth);
+    
+    });
 
-} else {
+  } else {
+    
+    jQuery('.stick-module').removeClass('fixed');  
 
-jQuery('.stick-module').removeClass('fixed');
-
-}
+  }
 
 });
 
