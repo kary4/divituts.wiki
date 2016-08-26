@@ -282,3 +282,13 @@ with
 ```
  <a href="<?php echo ($thumb_src); ?>" class="et_pb_lightbox_image">
 ```
+
+If you want to add custom info to the overlay box then replace this line:
+``
+<span class="et_overlay"></span>
+```
+with
+```
+<span class="et_overlay"><?php the_excerpt();?></span>
+```
+and now you can add any info using Excerpt box.
