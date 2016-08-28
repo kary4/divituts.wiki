@@ -569,5 +569,5 @@ Now you can modify the code in the cfwpm.php file the way you like. For ex. to o
 ```
 with
 ```
-  $args = array( 'posts_per_page' => (int) $posts_number, 'order'='ASC' );
+ $args = array( 'posts_per_page' => (int) $posts_number, 'order' => 'ASC', 'orderby' => 'title' );
 ```
