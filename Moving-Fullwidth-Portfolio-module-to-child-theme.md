@@ -284,7 +284,7 @@ with
 ```
 
 If you want to add custom info to the overlay box then replace this line:
-``
+```
 <span class="et_overlay"></span>
 ```
 with
