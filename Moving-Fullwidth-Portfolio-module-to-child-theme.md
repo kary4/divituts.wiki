@@ -418,12 +418,14 @@ with
  <a href="<?php echo ($thumb_src); ?>" class="et_pb_lightbox_image">
 ```
 
-If you want to add custom info to the overlay box then replace this line:
+If you want to add custom info to the overlay box then right after:
 ```
-printf( '<span class="et_overlay%1$s"%2$s></span>',
+<?php if ( 'on' === $show_title ) : ?>
+<h3><?php the_title(); ?></h3>
+<?php endif; ?>
 ```
-with
+add
 ```
-printf( '<span class="et_overlay%1$s"%2$s><?php the_excerpt();?></span>',
+<?php the_excerpt();?>
 ```
 and now you can add any info using Excerpt box.
