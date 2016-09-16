@@ -14,11 +14,11 @@ function replace_logo_small_screens () {
 
 if (jQuery(this).width()<1024) {
 
-jQuery('#logo').attr('src','#SMALLER IMAGE VERSION');
+jQuery('#logo').attr('src','#MOBILE_IMAGE_VERSION');
 
 } else {
 
-jQuery('#logo').attr('src','http://argonnetraining.com/wp-content/uploads/2016/02/toplogo2.jpg');
+jQuery('#logo').attr('src','#DESKTOP_IMAGE_VERSION');
 
 }
 
@@ -37,3 +37,5 @@ replace_logo_small_screens ();
 </script>
 
 ```
+
+In the code above replace the **#SMALLER IMAGE VERSION** and **#DESKTOP_IMAGE_VERSION** with image urls that you can copy in under wp-admin>media library. 
