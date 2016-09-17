@@ -1,6 +1,5 @@
 To change 'projects' name that appears by default on project category pages (in the URL) you can add the following code to the functions.php file in your child theme folder.
 ```
-if ( ! function_exists( 'et_pb_register_posttypes' ) ) :
 function et_pb_register_posttypes() {
 	$labels = array(
 		'name'               => esc_html__( 'Projects', 'et_builder' ),
@@ -83,7 +82,6 @@ function et_pb_register_posttypes() {
 		'query_var'         => true,
 	) );
 }
-endif;
 ```
 In the code above replace modify this line
 ```
