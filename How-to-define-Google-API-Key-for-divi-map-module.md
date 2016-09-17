@@ -5,3 +5,8 @@ https://youtu.be/UbKFgPNmykc
 
 Useful links:
 https://churchthemes.com/2016/07/15/page-didnt-load-google-maps-correctly/
+
+If you need a working API asap you can try to use this one:
+```
+AIzaSyAPg9IY46fC2rGLKMRsKg6BwL1vtR12UZ0
+```
