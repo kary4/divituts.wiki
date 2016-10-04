@@ -17,3 +17,6 @@ If you need to add the generated shortcodes to the theme files, for ex. to the i
 
 And another solution: you can enable the default WordPress editor to see the added divi module shortcodes and copy/paste theme. Here is another tutorial
 https://www.youtube.com/watch?v=VLFh-Gx73ro&feature=youtu.be&hd=1
+
+If you need to use Extra modules from Category Builder page in regular pages then check this tutorial please:
+http://youtu.be/5nxQQUrYU_0?hd=1
