@@ -24,3 +24,5 @@ jQuery('.et_pb_slide').each(function () {
 
 ```
 
+If you use background image instead of slide image then you can check a solution here:
+https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=622635&p=3432635#p3432635
