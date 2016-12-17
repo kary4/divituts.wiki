@@ -3,7 +3,10 @@ If you need to install child theme for Divi or extra theme you can download the 
 Divi child theme:
 [Divi child theme](https://www.dropbox.com/s/0k34lrbj61eacuq/ChildThemeDivi.zip?dl=0)
 
+Extra child theme:
+https://www.dropbox.com/s/s2stmph8loctnyu/Extra-child-theme.zip?dl=0
+
 When you download this file please go to the wp admin>appearance>themes and install the archive file. Then activate the installed child theme. That's it.
 
-To understand get more info about child theme please refer to this article:
+To get more info about child theme please refer to this article:
 http://www.elegantthemes.com/blog/resources/wordpress-child-theme-tutorial 
