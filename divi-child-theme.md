@@ -1,7 +1,7 @@
 If you need to install child theme for Divi or extra theme you can download the archives right below. Child theme allows you to customize your themes and keep the changes when you reinstall/update the original (parent) theme.
 
 Divi child theme:
-[Divi child theme](https://www.dropbox.com/s/0k34lrbj61eacuq/ChildThemeDivi.zip?dl=0)
+[Divi child theme](https://www.dropbox.com/s/v2qeuukz4s2gtql/ChildThemeDivi.zip?dl=0)
 
 Extra child theme:
 [Extra child theme](https://www.dropbox.com/s/s2stmph8loctnyu/Extra-child-theme.zip?dl=0)
