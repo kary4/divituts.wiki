@@ -10,3 +10,5 @@ When you download this file please go to the wp admin>appearance>themes and inst
 
 To get more info about child theme please refer to this article:
 http://www.elegantthemes.com/blog/resources/wordpress-child-theme-tutorial 
+
+https://codex.wordpress.org/Child_Themes
