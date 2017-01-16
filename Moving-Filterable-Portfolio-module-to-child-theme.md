@@ -450,3 +450,13 @@ add
 ```
 the_excerpt();
 ```
+
+## If you want to display the filterable project items randomly:
+Right before:
+```
+if ( '' !== $args['include_categories'] ) {
+```
+add:
+```
+$query_args['orderby'] =  'rand';
+```
