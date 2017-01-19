@@ -10,6 +10,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 	function init() {
 		$this->name       = esc_html__( 'Fullwidth Portfolio', 'et_builder' );
 		$this->slug       = 'et_pb_fullwidth_portfolio';
+		$this->fb_support = true;
 		$this->fullwidth  = true;
 
 		// need to use global settings from the slider module
@@ -117,7 +118,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 					'off' => esc_html__( 'Grid', 'et_builder' ),
 				),
 				'affects'           => array(
-					'#et_pb_auto',
+					'auto',
 				),
 				'description'        => esc_html__( 'Choose your desired portfolio layout style.', 'et_builder' ),
 			),
@@ -126,12 +127,19 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'renderer'        => 'et_builder_include_categories_option',
 				'option_category' => 'basic_option',
 				'description'     => esc_html__( 'Select the categories that you would like to include in the feed.', 'et_builder' ),
+				'computed_affects' => array(
+					'__projects',
+				),
+				'taxonomy_name' => 'project_category',
 			),
 			'posts_number' => array(
 				'label'           => esc_html__( 'Posts Number', 'et_builder' ),
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'description'     => esc_html__( 'Control how many projects are displayed. Leave blank or use 0 to not limit the amount.', 'et_builder' ),
+				'computed_affects' => array(
+					'__projects',
+				),
 			),
 			'show_title' => array(
 				'label'             => esc_html__( 'Show Title', 'et_builder' ),
@@ -172,7 +180,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 					'on' => esc_html__( 'On', 'et_builder' ),
 				),
 				'affects'           => array(
-					'#et_pb_auto_speed',
+					'auto_speed',
 				),
 				'depends_show_if' => 'on',
 				'description'        => esc_html__( 'If you the carousel layout option is chosen and you would like the carousel to slide automatically, without the visitor having to click the next button, enable this option and then adjust the rotation speed below if desired.', 'et_builder' ),
@@ -236,8 +244,91 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'tab_slug'        => 'custom_css',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
+			'__projects'          => array(
+				'type'                => 'computed',
+				'computed_callback'   => array( 'ET_Builder_Module_Fullwidth_Portfolio', 'get_portfolio_item' ),
+				'computed_depends_on' => array(
+					'posts_number',
+					'include_categories',
+				),
+			),
 		);
 		return $fields;
+	}
+
+	/**
+	 * Get portfolio objects for portfolio module
+	 *
+	 * @param array  arguments that affect et_pb_portfolio query
+	 * @param array  passed conditional tag for update process
+	 * @param array  passed current page params
+	 * @return array portfolio item data
+	 */
+	static function get_portfolio_item( $args = array(), $conditional_tags = array(), $current_page = array() ) {
+		$defaults = array(
+			'posts_number'       => '',
+			'include_categories' => '',
+		);
+
+		$args = wp_parse_args( $args, $defaults );
+
+		$query_args = array(
+			'post_type'   => 'project',
+			'post_status' => 'publish',
+		);
+
+		if ( is_numeric( $args['posts_number'] ) && $args['posts_number'] > 0 ) {
+			$query_args['posts_per_page'] = $args['posts_number'];
+		} else {
+			$query_args['nopaging'] = true;
+		}
+
+		if ( '' !== $args['include_categories'] ) {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'project_category',
+					'field' => 'id',
+					'terms' => explode( ',', $args['include_categories'] ),
+					'operator' => 'IN'
+				)
+			);
+		}
+
+		// Get portfolio query
+		$query = new WP_Query( $query_args );
+
+		// Format portfolio output, add supplementary data
+		$width  = (int) apply_filters( 'et_pb_portfolio_image_width', 510 );
+		$height = (int) apply_filters( 'et_pb_portfolio_image_height', 382 );
+
+		if( $query->post_count > 0 ) {
+			$post_index = 0;
+			while ( $query->have_posts() ) {
+				$query->the_post();
+
+				// Get thumbnail
+				$thumbnail   = wp_get_attachment_image_src( get_post_thumbnail_id( get_the_ID() ), array( $width, $height ) );
+
+				if ( isset( $thumbnail[2] ) && isset( $thumbnail[1] ) ) {
+					$orientation = ( $thumbnail[2] > $thumbnail[1] ) ? 'portrait' : 'landscape';
+				} else {
+					$orientation = false;
+				}
+
+				// Append value to query post
+				$query->posts[ $post_index ]->post_permalink             = get_permalink();
+				$query->posts[ $post_index ]->post_thumbnail             = isset( $thumbnail[0] ) ? $thumbnail[0] : false;
+				$query->posts[ $post_index ]->post_thumbnail_orientation = $orientation;
+				$query->posts[ $post_index ]->post_date_readable         = get_the_date();
+				$query->posts[ $post_index ]->post_class_name            = get_post_class( 'et_pb_portfolio_item et_pb_grid_item ' );
+
+				$post_index++;
+			}
+		}
+
+		wp_reset_postdata();
+
+		return $query;
 	}
 
 	function shortcode_callback( $atts, $content = null, $function_name ) {
@@ -297,7 +388,10 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 			);
 		}
 
-		$projects = et_divi_get_projects( $args );
+		$projects = self::get_portfolio_item( array(
+			'posts_number'       => $posts_number,
+			'include_categories' => $include_categories,
+		) );
 
 		ob_start();
 		if( $projects->post_count > 0 ) {
@@ -411,7 +505,7 @@ $height = 241;
 
 if you want to open the images using lighbox effect then replace this line
 ```
- <a href="<?php the_permalink(); ?>">
+ <a href="<?php esc_url( the_permalink() ); ?>">
 ```
 with
 ```
