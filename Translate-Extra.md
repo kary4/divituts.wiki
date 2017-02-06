@@ -12,7 +12,6 @@ To translate Extra theme correctly:
 5. When you finish translating the strings, click save. Poedit will generate two new files (a MO and a PO file).
 
 6. Now all you need to do is moving the translation to child theme:
-
 * Create a folder in your child theme called lang 
 * Move those two files (MO and PO) into this new created folder
 * Add this code in your child themes's functions.php file:
