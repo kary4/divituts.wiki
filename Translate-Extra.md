@@ -1,17 +1,17 @@
 To translate Extra theme correctly:
 
-1. Download and install the poedit software: https://poedit.net/download
+- Download and install the poedit software: https://poedit.net/download
 
-2. Navigate with FTP to [b]wp-content\themes\Extra\lang[/b] And download the en_US.pot file to your desktop.
+- Navigate with FTP to [b]wp-content\themes\Extra\lang[/b] And download the en_US.pot file to your desktop.
 
-3. Open the en_US.pot file with the poedit software, and click the [b]Create new translation[/b] button below (https://www.elegantthemes.com/forum/download/file.php?id=289582).
+- Open the en_US.pot file with the poedit software, and click the [b]Create new translation[/b] button below (https://www.elegantthemes.com/forum/download/file.php?id=289582).
 
-4 Select the new language e.g. "Hungarian" and start translating the strings (https://www.elegantthemes.com/forum/download/file.php?id=289580)
+- Select the new language e.g. "Hungarian" and start translating the strings (https://www.elegantthemes.com/forum/download/file.php?id=289580)
 
 (You do not have to translate all the strings. You can search for a specific string by pressing ctrl+F or cmd+F). 
-5. When you finish translating the strings, click save. Poedit will generate two new files (a MO and a PO file).
+- When you finish translating the strings, click save. Poedit will generate two new files (a MO and a PO file).
 
-6. Now all you need to do is moving the translation to child theme:
+- Now all you need to do is moving the translation to child theme:
    a. Create a folder in your child theme called lang
    b. Move those two files (MO and PO) into this new created folder.
    c. Add this code in your child themes's functions.php file:
