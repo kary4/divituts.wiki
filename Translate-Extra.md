@@ -1,4 +1,4 @@
-https://www.elegantthemes.com/forum/viewtopic.php?f=191&t=644582
+To translate Extra theme correctly:
 
 1. Download and install the poedit software: https://poedit.net/download
 
@@ -23,3 +23,7 @@ add_action( 'after_setup_theme', 'c_lang_function' );
 ```
 This is a quick video on how to translate: 
 http://screencast-o-matic.com/watch/cDfYXV15Jb 
+
+
+Anyway, there is alternative method to translate Extra words using a script. You can check the following ticket in ET Support forum to understand how that works:
+https://www.elegantthemes.com/forum/viewtopic.php?f=191&t=644582
