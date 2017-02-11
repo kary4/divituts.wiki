@@ -8,8 +8,9 @@ Firstly you need to redefine the filterable portfolio module in child theme and 
 <?php
 class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 	function init() {
-		$this->name = __( 'Filterable Portfolio', 'et_builder' );
-		$this->slug = 'et_pb_filterable_portfolio';
+		$this->name       = esc_html__( 'Filterable Portfolio', 'et_builder' );
+		$this->slug       = 'et_pb_filterable_portfolio';
+		$this->fb_support = true;
 
 		$this->whitelisted_fields = array(
 			'fullwidth',
@@ -40,22 +41,25 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 		$this->advanced_options = array(
 			'fonts' => array(
 				'title'   => array(
-					'label'    => __( 'Title', 'et_builder' ),
+					'label'    => esc_html__( 'Title', 'et_builder' ),
 					'css'      => array(
 						'main' => "{$this->main_css_element} h2",
+						'plugin_main' => "{$this->main_css_element} h2, {$this->main_css_element} h2 a",
 						'important' => 'all',
 					),
 				),
 				'caption' => array(
-					'label'    => __( 'Meta', 'et_builder' ),
+					'label'    => esc_html__( 'Meta', 'et_builder' ),
 					'css'      => array(
 						'main' => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a",
 					),
 				),
 				'filter' => array(
-					'label'    => __( 'Filter', 'et_builder' ),
+					'label'    => esc_html__( 'Filter', 'et_builder' ),
 					'css'      => array(
 						'main' => "{$this->main_css_element} .et_pb_portfolio_filter",
+						'plugin_main' => "{$this->main_css_element} .et_pb_portfolio_filter, {$this->main_css_element} .et_pb_portfolio_filter a",
+						'color' => "{$this->main_css_element} .et_pb_portfolio_filter a",
 					),
 				),
 			),
@@ -72,32 +76,42 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 		);
 		$this->custom_css_options = array(
 			'portfolio_filters' => array(
-				'label'    => __( 'Portfolio Filters', 'et_builder' ),
+				'label'    => esc_html__( 'Portfolio Filters', 'et_builder' ),
 				'selector' => '.et_pb_filterable_portfolio .et_pb_portfolio_filters',
+				'no_space_before_selector' => true,
 			),
 			'active_portfolio_filter' => array(
-				'label'    => __( 'Active Portfolio Filter', 'et_builder' ),
+				'label'    => esc_html__( 'Active Portfolio Filter', 'et_builder' ),
 				'selector' => '.et_pb_filterable_portfolio .et_pb_portfolio_filters li a.active',
+				'no_space_before_selector' => true,
 			),
 			'portfolio_image' => array(
-				'label'    => __( 'Portfolio Image', 'et_builder' ),
+				'label'    => esc_html__( 'Portfolio Image', 'et_builder' ),
 				'selector' => '.et_portfolio_image',
 			),
 			'overlay' => array(
-				'label'    => __( 'Overlay', 'et_builder' ),
+				'label'    => esc_html__( 'Overlay', 'et_builder' ),
 				'selector' => '.et_overlay',
 			),
 			'overlay_icon' => array(
-				'label'    => __( 'Overlay Icon', 'et_builder' ),
+				'label'    => esc_html__( 'Overlay Icon', 'et_builder' ),
 				'selector' => '.et_overlay:before',
 			),
 			'portfolio_title' => array(
-				'label'    => __( 'Portfolio Title', 'et_builder' ),
+				'label'    => esc_html__( 'Portfolio Title', 'et_builder' ),
 				'selector' => '.et_pb_portfolio_item h2',
 			),
 			'portfolio_post_meta' => array(
-				'label'    => __( 'Portfolio Post Meta', 'et_builder' ),
+				'label'    => esc_html__( 'Portfolio Post Meta', 'et_builder' ),
 				'selector' => '.et_pb_portfolio_item .post-meta',
+			),
+			'portfolio_pagination' => array(
+				'label'    => esc_html__( 'Portfolio Pagination', 'et_builder' ),
+				'selector' => '.et_pb_portofolio_pagination',
+			),
+			'portfolio_pagination_active' => array(
+				'label'    => esc_html__( 'Pagination Active Page', 'et_builder' ),
+				'selector' => '.et_pb_portofolio_pagination a.active',
 			),
 		);
 	}
@@ -105,107 +119,280 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 	function get_fields() {
 		$fields = array(
 			'fullwidth' => array(
-				'label'           => __( 'Layout', 'et_builder' ),
+				'label'           => esc_html__( 'Layout', 'et_builder' ),
 				'type'            => 'select',
 				'option_category' => 'layout',
 				'options'         => array(
-					'on'  => __( 'Fullwidth', 'et_builder' ),
-					'off' => __( 'Grid', 'et_builder' ),
+					'on'  => esc_html__( 'Fullwidth', 'et_builder' ),
+					'off' => esc_html__( 'Grid', 'et_builder' ),
 				),
-				'description'        => __( 'Choose your desired portfolio layout style.', 'et_builder' ),
+				'affects' => array(
+					'hover_icon',
+					'zoom_icon_color',
+					'hover_overlay_color',
+				),
+				'description'        => esc_html__( 'Choose your desired portfolio layout style.', 'et_builder' ),
+				'computed_affects' => array(
+					'__projects',
+				),
 			),
 			'posts_number' => array(
-				'label'             => __( 'Posts Number', 'et_builder' ),
-				'type'              => 'text',
-				'option_category'   => 'configuration',
-				'description'       => __( 'Define the number of projects that should be displayed per page.', 'et_builder' ),
+				'label'            => esc_html__( 'Posts Number', 'et_builder' ),
+				'type'             => 'text',
+				'option_category'  => 'configuration',
+				'description'      => esc_html__( 'Define the number of projects that should be displayed per page.', 'et_builder' ),
+				'computed_affects' => array(
+					'__projects',
+				),
 			),
 			'include_categories' => array(
-				'label'           => __( 'Include Categories', 'et_builder' ),
-				'renderer'        => 'et_builder_include_categories_option',
-				'option_category' => 'basic_option',
-				'description'     => __( 'Select the categories that you would like to include in the feed.', 'et_builder' ),
+				'label'            => esc_html__( 'Include Categories', 'et_builder' ),
+				'renderer'         => 'et_builder_include_categories_option',
+				'option_category'  => 'basic_option',
+				'description'      => esc_html__( 'Select the categories that you would like to include in the feed.', 'et_builder' ),
+				'computed_affects' => array(
+					'__project_terms',
+					'__projects',
+				),
+				'taxonomy_name' => 'project_category',
 			),
 			'show_title' => array(
-				'label'             => __( 'Show Title', 'et_builder' ),
+				'label'             => esc_html__( 'Show Title', 'et_builder' ),
 				'type'              => 'yes_no_button',
 				'option_category'   => 'configuration',
 				'options'           => array(
-					'on'  => __( 'Yes', 'et_builder' ),
-					'off' => __( 'No', 'et_builder' ),
+					'on'  => esc_html__( 'Yes', 'et_builder' ),
+					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => __( 'Turn project titles on or off.', 'et_builder' ),
+				'description'        => esc_html__( 'Turn project titles on or off.', 'et_builder' ),
 			),
 			'show_categories' => array(
-				'label'             => __( 'Show Categories', 'et_builder' ),
+				'label'             => esc_html__( 'Show Categories', 'et_builder' ),
 				'type'              => 'yes_no_button',
 				'option_category'   => 'configuration',
 				'options'           => array(
-					'on'  => __( 'Yes', 'et_builder' ),
-					'off' => __( 'No', 'et_builder' ),
+					'on'  => esc_html__( 'Yes', 'et_builder' ),
+					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => __( 'Turn the category links on or off.', 'et_builder' ),
+				'description'        => esc_html__( 'Turn the category links on or off.', 'et_builder' ),
 			),
 			'show_pagination' => array(
-				'label'             => __( 'Show Pagination', 'et_builder' ),
+				'label'             => esc_html__( 'Show Pagination', 'et_builder' ),
 				'type'              => 'yes_no_button',
 				'option_category'   => 'configuration',
 				'options'           => array(
-					'on'  => __( 'Yes', 'et_builder' ),
-					'off' => __( 'No', 'et_builder' ),
+					'on'  => esc_html__( 'Yes', 'et_builder' ),
+					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => __( 'Enable or disable pagination for this feed.', 'et_builder' ),
+				'description'        => esc_html__( 'Enable or disable pagination for this feed.', 'et_builder' ),
 			),
 			'background_layout' => array(
-				'label'           => __( 'Text Color', 'et_builder' ),
+				'label'           => esc_html__( 'Text Color', 'et_builder' ),
 				'type'            => 'select',
 				'option_category' => 'color_option',
 				'options' => array(
-					'light'  => __( 'Dark', 'et_builder' ),
-					'dark' => __( 'Light', 'et_builder' ),
+					'light'  => esc_html__( 'Dark', 'et_builder' ),
+					'dark' => esc_html__( 'Light', 'et_builder' ),
 				),
-				'description'        => __( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
-			),
-			'admin_label' => array(
-				'label'       => __( 'Admin Label', 'et_builder' ),
-				'type'        => 'text',
-				'description' => __( 'This will change the label of the module in the builder for easy identification.', 'et_builder' ),
-			),
-			'module_id' => array(
-				'label'           => __( 'CSS ID', 'et_builder' ),
-				'type'            => 'text',
-				'option_category' => 'configuration',
-				'description'     => __( 'Enter an optional CSS ID to be used for this module. An ID can be used to create custom CSS styling, or to create links to particular sections of your page.', 'et_builder' ),
-			),
-			'module_class' => array(
-				'label'           => __( 'CSS Class', 'et_builder' ),
-				'type'            => 'text',
-				'option_category' => 'configuration',
-				'description'     => __( 'Enter optional CSS classes to be used for this module. A CSS class can be used to create custom CSS styling. You can add multiple classes, separated with a space.', 'et_builder' ),
+				'description'        => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
 			),
 			'hover_icon' => array(
-				'label'               => __( 'Hover Icon Picker', 'et_builder' ),
+				'label'               => esc_html__( 'Hover Icon Picker', 'et_builder' ),
 				'type'                => 'text',
 				'option_category'     => 'configuration',
 				'class'               => array( 'et-pb-font-icon' ),
 				'renderer'            => 'et_pb_get_font_icon_list',
 				'renderer_with_field' => true,
+				'depends_show_if'     => 'off',
 				'tab_slug'            => 'advanced',
 			),
 			'zoom_icon_color' => array(
-				'label'             => __( 'Zoom Icon Color', 'et_builder' ),
+				'label'             => esc_html__( 'Zoom Icon Color', 'et_builder' ),
 				'type'              => 'color',
 				'custom_color'      => true,
+				'depends_show_if'     => 'off',
 				'tab_slug'          => 'advanced',
 			),
 			'hover_overlay_color' => array(
-				'label'             => __( 'Hover Overlay Color', 'et_builder' ),
+				'label'             => esc_html__( 'Hover Overlay Color', 'et_builder' ),
 				'type'              => 'color-alpha',
 				'custom_color'      => true,
+				'depends_show_if'   => 'off',
 				'tab_slug'          => 'advanced',
+			),
+			'__project_terms' => array(
+				'type'                => 'computed',
+				'computed_callback'   => array( 'ET_Builder_Module_Filterable_Portfolio', 'get_portfolio_terms' ),
+				'computed_depends_on' => array(
+					'include_categories',
+				),
+			),
+			'__projects' => array(
+				'type'                => 'computed',
+				'computed_callback'   => array( 'ET_Builder_Module_Filterable_Portfolio', 'get_portfolio_item' ),
+				'computed_depends_on' => array(
+					'show_pagination',
+					'posts_number',
+					'include_categories',
+					'fullwidth',
+				),
+			),
+			'disabled_on' => array(
+				'label'           => esc_html__( 'Disable on', 'et_builder' ),
+				'type'            => 'multiple_checkboxes',
+				'options'         => array(
+					'phone'   => esc_html__( 'Phone', 'et_builder' ),
+					'tablet'  => esc_html__( 'Tablet', 'et_builder' ),
+					'desktop' => esc_html__( 'Desktop', 'et_builder' ),
+				),
+				'additional_att'  => 'disable_on',
+				'option_category' => 'configuration',
+				'description'     => esc_html__( 'This will disable the module on selected devices', 'et_builder' ),
+			),
+			'admin_label' => array(
+				'label'       => esc_html__( 'Admin Label', 'et_builder' ),
+				'type'        => 'text',
+				'description' => esc_html__( 'This will change the label of the module in the builder for easy identification.', 'et_builder' ),
+			),
+			'module_id' => array(
+				'label'           => esc_html__( 'CSS ID', 'et_builder' ),
+				'type'            => 'text',
+				'option_category' => 'configuration',
+				'tab_slug'        => 'custom_css',
+				'option_class'    => 'et_pb_custom_css_regular',
+			),
+			'module_class' => array(
+				'label'           => esc_html__( 'CSS Class', 'et_builder' ),
+				'type'            => 'text',
+				'option_category' => 'configuration',
+				'tab_slug'        => 'custom_css',
+				'option_class'    => 'et_pb_custom_css_regular',
 			),
 		);
 		return $fields;
+	}
+
+	static function get_portfolio_item( $args = array(), $conditional_tags = array(), $current_page = array() ) {
+		global $et_fb_processing_shortcode_object;
+
+		$global_processing_original_value = $et_fb_processing_shortcode_object;
+
+		$defaults = array(
+			'show_pagination'    => 'on',
+			'posts_number'       => '10',
+			'include_categories' => '',
+			'fullwidth'          => 'on',
+		);
+
+		$args = wp_parse_args( $args, $defaults );
+
+		if( 'on' === $args['show_pagination'] ) {
+			$query_args['nopaging'] = true;
+		} else {
+			$query_args['posts_per_page'] = (int) $args['posts_number'];
+		}
+
+		if ( '' !== $args['include_categories'] ) {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'project_category',
+					'field' => 'id',
+					'terms' => explode( ',', $args['include_categories'] ),
+					'operator' => 'IN',
+				)
+			);
+		}
+
+		$default_query_args = array(
+			'post_type'   => 'project',
+			'post_status' => 'publish',
+		);
+
+		$query_args = wp_parse_args( $query_args, $default_query_args );
+
+		// Get portfolio query
+		$query = new WP_Query( $query_args );
+
+		// Format portfolio output, and add supplementary data
+		$width     = 'on' === $args['fullwidth'] ?  1080 : 400;
+		$width     = (int) apply_filters( 'et_pb_portfolio_image_width', $width );
+		$height    = 'on' === $args['fullwidth'] ?  9999 : 284;
+		$height    = (int) apply_filters( 'et_pb_portfolio_image_height', $height );
+		$classtext = 'on' === $args['fullwidth'] ? 'et_pb_post_main_image' : '';
+		$titletext = get_the_title();
+
+		// Loop portfolio item and add supplementary data
+		if( $query->have_posts() ) {
+			$post_index = 0;
+			while ( $query->have_posts() ) {
+				$query->the_post();
+
+				$categories = array();
+
+				$category_classes = array( 'et_pb_portfolio_item' );
+
+				if ( 'on' !== $args['fullwidth'] ) {
+					$category_classes[] = 'et_pb_grid_item';
+				}
+
+				$categories_object = get_the_terms( get_the_ID(), 'project_category' );
+				if ( ! empty( $categories_object ) ) {
+					foreach ( $categories_object as $category ) {
+						// Update category classes which will be used for post_class
+						$category_classes[] = 'project_category_' . urldecode( $category->slug );
+
+						// Push category data
+						$categories[] = array(
+							'id'        => $category->term_id,
+							'slug'      => $category->slug,
+							'label'     => $category->name,
+							'permalink' => get_term_link( $category ),
+						);
+					}
+				}
+
+				// need to disable processnig to make sure get_thumbnail() doesn't generate errors
+				$et_fb_processing_shortcode_object = false;
+
+				// Get thumbnail
+				$thumbnail = get_thumbnail( $width, $height, $classtext, $titletext, $titletext, false, 'Blogimage' );
+
+				$et_fb_processing_shortcode_object = $global_processing_original_value;
+
+				// Append value to query post
+				$query->posts[ $post_index ]->post_permalink 	= get_permalink();
+				$query->posts[ $post_index ]->post_thumbnail 	= print_thumbnail( $thumbnail['thumb'], $thumbnail['use_timthumb'], $titletext, $width, $height, '', false, true );
+				$query->posts[ $post_index ]->post_categories 	= $categories;
+				$query->posts[ $post_index ]->post_class_name 	= array_merge( get_post_class( '', get_the_ID() ), $category_classes );
+
+				// Append category classes
+				$category_classes = implode( ' ', $category_classes );
+
+				$post_index++;
+			}
+		}
+
+		wp_reset_postdata();
+
+		return $query;
+	}
+
+	static function get_portfolio_terms( $args = array(), $conditional_tags = array(), $current_page = array() ) {
+		$portfolio = self::get_portfolio_item( $args, $conditional_tags, $current_page );
+
+		$terms = array();
+
+		if ( ! empty( $portfolio->posts ) ) {
+			foreach ( $portfolio->posts as $post ) {
+				if ( ! empty( $post->post_categories ) ) {
+					foreach ( $post->post_categories as $category ) {
+						$terms[ $category['slug'] ] = $category;
+					}
+				}
+			}
+		}
+
+		return $terms;
 	}
 
 	function shortcode_callback( $atts, $content = null, $function_name ) {
@@ -225,8 +412,6 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 		$module_class = ET_Builder_Element::add_module_order_class( $module_class, $function_name );
 
 		wp_enqueue_script( 'hashchange' );
-
-		$args = array();
 
 		if ( '' !== $zoom_icon_color ) {
 			ET_Builder_Element::set_style( $function_name, array(
@@ -249,24 +434,12 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 			) );
 		}
 
-		if( 'on' === $show_pagination ) {
-			$args['nopaging'] = true;
-		} else {
-			$args['posts_per_page'] = (int) $posts_number;
-		}
-
-		if ( '' !== $include_categories ) {
-			$args['tax_query'] = array(
-				array(
-					'taxonomy' => 'project_category',
-					'field' => 'id',
-					'terms' => explode( ',', $include_categories ),
-					'operator' => 'IN',
-				)
-			);
-		}
-
-		$projects = et_divi_get_projects( $args );
+		$projects = self::get_portfolio_item( array(
+			'show_pagination'    => $show_pagination,
+			'posts_number'       => $posts_number,
+			'include_categories' => $include_categories,
+			'fullwidth'          => $fullwidth,
+		) );
 
 		$categories_included = array();
 		ob_start();
@@ -307,7 +480,7 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					$thumb = $thumbnail["thumb"];
 
 					if ( '' !== $thumb ) : ?>
-						<a href="<?php the_permalink(); ?>">
+						<a href="<?php esc_url( the_permalink() ); ?>">
 						<?php if ( 'on' !== $fullwidth ) : ?>
 							<span class="et_portfolio_image">
 						<?php endif; ?>
@@ -335,9 +508,9 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				?>
 
 				<?php if ( 'on' === $show_title ) : ?>
-					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+					<h2><a href="<?php esc_url( the_permalink() ); ?>"><?php the_title(); ?></a></h2>
 				<?php endif; ?>
-				
+
 				<?php if ( 'on' === $show_categories ) : ?>
 					<p class="post-meta"><?php echo get_the_term_list( get_the_ID(), 'project_category', '', ', ' ); ?></p>
 				<?php endif; ?>
@@ -374,7 +547,7 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 		$class = " et_pb_module et_pb_bg_layout_{$background_layout}";
 
 		$output = sprintf(
-			'<div%5$s class="et_pb_filterable_portfolio %1$s%4$s%6$s" data-posts-number="%7$d"%10$s>
+			'<div%5$s class="et_pb_filterable_portfolio et_pb_portfolio %1$s%4$s%6$s" data-posts-number="%7$d"%10$s>
 				<div class="et_pb_portfolio_filters clearfix">%2$s</div><!-- .et_pb_portfolio_filters -->
 
 				<div class="et_pb_portfolio_items_wrapper %8$s">
