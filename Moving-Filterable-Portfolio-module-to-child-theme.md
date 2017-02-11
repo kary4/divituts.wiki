@@ -613,7 +613,7 @@ if ( '' !== $thumb ) : ?>
 <a href="<?php echo ($thumb); ?>" class="et_pb_lightbox_image">
 ```
 
-## How to excerpt to the filterable portfolio items
+## How to add excerpt to the filterable portfolio items
 
 In the cfwpm.php file right before 
 ```
