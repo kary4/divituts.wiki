@@ -633,3 +633,16 @@ add:
 ```
 $query_args['orderby'] =  'rand';
 ```
+
+## If you want to display the filterable project items in ASC order:
+Right before:
+```
+if ( '' !== $args['include_categories'] ) {
+```
+add:
+```
+$query_args = array(
+'orderby' => 'title',
+'order' => 'ASC',
+);
+```
