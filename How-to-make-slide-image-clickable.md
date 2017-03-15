@@ -1,4 +1,5 @@
-1. Open up footer.php file and right after
+1. For Divi sliders:
+Open up footer.php file and right after
 ```<?php wp_footer(); ?>```
 add this code
 
@@ -26,3 +27,22 @@ jQuery('.et_pb_slide').each(function () {
 
 If you use background image instead of slide image then you can check a solution here:
 https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=622635&p=3432635#p3432635
+
+
+2. Fox Extra Post Slider add this code instead:
+```
+<script>
+
+jQuery( document ).ready(function() {
+jQuery('.featured-posts-slider-module article').each(function () {
+
+var getURL = jQuery(this).find('h3 a').attr('href');
+var theURL = '<a href=' + getURL + '></a>';
+jQuery(this).wrap(theURL);
+
+});
+
+}); 
+
+</script>
+```
