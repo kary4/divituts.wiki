@@ -1,6 +1,6 @@
  Please add the following script to the **wp-admin>divi>theme options>Integration>Add code to the < head > of your blog ** option:
 
-[quote]
+```
 <script>
 
 jQuery( document ).ready(function() {
@@ -19,5 +19,5 @@ jQuery('.et_menu_container').removeClass('et_pb_menu_visible').addClass('et_pb_m
 }); 
 
 </script>
-[/quote]
+```
 Let me know the result. 
