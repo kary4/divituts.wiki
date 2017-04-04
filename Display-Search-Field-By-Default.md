@@ -1,4 +1,4 @@
- Please add the following script to the **wp-admin>divi>theme options>Integration>Add code to the < head > of your blog ** option:
+ Please add the following script to the **wp-admin>divi>theme options>Integration>Add code to the < head > of your blog**  option:
 
 ```
 <script>
