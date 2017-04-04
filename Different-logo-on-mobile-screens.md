@@ -1,8 +1,4 @@
-Open up footer.php file and right after
-```
-<?php wp_footer(); ?>
-```
-add this code
+ Please add the following script to the [b]wp-admin>divi>theme options>Integration>Add code to the < head > of your blog [/b]option:
 
 ```
 
