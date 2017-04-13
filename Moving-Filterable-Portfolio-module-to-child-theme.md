@@ -6,7 +6,7 @@ Firstly you need to redefine the filterable portfolio module in child theme and 
 
 ```
 <?php
-class ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
+class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 	function init() {
 		$this->name       = esc_html__( 'Filterable Portfolio', 'et_builder' );
 		$this->slug       = 'et_pb_filterable_portfolio';
