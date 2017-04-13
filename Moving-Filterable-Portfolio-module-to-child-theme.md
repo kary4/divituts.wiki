@@ -1,4 +1,6 @@
-If you want to add some custom features to your filterable portfolio module and you don't want to lose the changes when you update/reinstall then you need to use child theme. 
+If you want to add some custom features to your filterable portfolio module and you don't want to lose the changes when you update/reinstall then you need to use child theme. More info here:
+https://github.com/kary4/divituts/wiki/divi-child-theme
+ 
 Firstly you need to redefine the filterable portfolio module in child theme and then you can add any changes to the filterable portfolio module. Here is the steps you need to follow to move filterable Portfolio module to child theme
 
 1. Create a new folder inside your child theme, called custom-modules.
