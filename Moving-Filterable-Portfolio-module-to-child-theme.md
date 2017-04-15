@@ -623,7 +623,7 @@ In the cfwpm.php file right before
 ```
 add
 ```
-the_excerpt();
+<?php the_excerpt(); ?>
 ```
 
 ## If you want to display the filterable project items randomly:
