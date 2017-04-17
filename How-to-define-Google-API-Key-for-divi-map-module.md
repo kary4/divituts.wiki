@@ -1,15 +1,12 @@
-Here is a video tutorial where you can see how to create Google API key:
+1. Here is a video tutorial where you can see how to create Google API key:
 https://youtu.be/UbKFgPNmykc
 
-Useful links:
-https://churchthemes.com/2016/07/15/page-didnt-load-google-maps-correctly/
-
-If you need a working API asap you can try to use this one:
+2. If you need a working API asap you can try to use this one:
 ```
 AIzaSyAPg9IY46fC2rGLKMRsKg6BwL1vtR12UZ0
 ```
 
-If you get the following error message:
+3. If you get the following error message:
 `GEOCODE WAS NOT SUCCESSFUL FOR THE FOLLOWING REASONS : REQUEST DENIED.`
 
 There are mostly 3 things that causes issue mostly.
@@ -17,3 +14,6 @@ There are mostly 3 things that causes issue mostly.
 * Make sure "Google map Geocoding Api" is added
 * Make sure "Google map Javascript" Api was added.
 https://www.elegantthemes.com/forum/download/file.php?id=342177
+
+4. Useful links:
+https://churchthemes.com/2016/07/15/page-didnt-load-google-maps-correctly/
