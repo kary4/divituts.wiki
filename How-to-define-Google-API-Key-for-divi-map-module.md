@@ -11,3 +11,9 @@ AIzaSyAPg9IY46fC2rGLKMRsKg6BwL1vtR12UZ0
 
 If you get the following error message:
 `GEOCODE WAS NOT SUCCESSFUL FOR THE FOLLOWING REASONS : REQUEST DENIED.`
+
+There are mostly 3 things that causes issue mostly.
+* "Key restriction" feature. When you create a key there is an option for key restriction. You can set it to none or use most of a wildcard like *
+* Make sure "Google map Geocoding Api" is added
+* Make sure "Google map Javascript" Api was added.
+https://www.elegantthemes.com/forum/download/file.php?id=342177
