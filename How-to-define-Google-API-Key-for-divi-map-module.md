@@ -7,6 +7,7 @@ AIzaSyAPg9IY46fC2rGLKMRsKg6BwL1vtR12UZ0
 ```
 
 3. If you get the following error message:
+
 `GEOCODE WAS NOT SUCCESSFUL FOR THE FOLLOWING REASONS : REQUEST DENIED.`
 
 There are mostly 3 things that causes issue mostly.
