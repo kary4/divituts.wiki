@@ -85,6 +85,6 @@ function et_pb_register_posttypes() {
 ```
 In the code above modify this line
 ```
-'slug'       => 'project',
+'slug'  => 'project',
 ```
 
