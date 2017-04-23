@@ -83,7 +83,7 @@ function et_pb_register_posttypes() {
 	) );
 }
 ```
-In the code above replace modify this line
+In the code above modify this line
 ```
 'slug'       => 'project',
 ```
