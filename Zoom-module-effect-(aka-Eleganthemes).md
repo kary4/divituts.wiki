@@ -59,4 +59,9 @@ width: 100%;
 ```
 That's it.
 
+Here is a screen cast if you need more details:
+http://youtu.be/0I_pm1jriV8?hd=1
+
+Feel free to open a ticket under Elegantthemes forum if you have any questions.
+
 
