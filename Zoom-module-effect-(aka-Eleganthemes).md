@@ -43,7 +43,6 @@ But before running the code don't forget to scroll to the element that you want 
 3. Now you need to reduce the default width of your Row so it can be increased later. Fortunately you can define it under default Divi Advanced Design tab. Can you please check the attachment below to see what I exactly mean:
 
 ![](http://imgur.com/a/XITG7)
-<blockquote class="imgur-embed-pub" lang="en" data-id="a/XITG7"><a href="//imgur.com/XITG7"></a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
 4. Next add the following code to the Custom CSS field under wp admin>theme options>general settings:
 ```
