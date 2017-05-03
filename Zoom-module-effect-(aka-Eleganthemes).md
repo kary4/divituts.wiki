@@ -41,7 +41,8 @@ jQuery(window).scrollTop();
 But before running the code don't forget to scroll to the element that you want to get the position.
 
 3. Now you need to reduce the default width of your Row so it can be increased later. Fortunately you can define it under default Divi Advanced Design tab. Can you please check the attachment below to see what I exactly mean:
-![custom width settings](http://imgur.com/a/XITG7)
+
+![](http://imgur.com/a/XITG7)
 
 4. Next add the following code to the Custom CSS field under wp admin>theme options>general settings:
 ```
