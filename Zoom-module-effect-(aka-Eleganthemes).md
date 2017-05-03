@@ -6,7 +6,12 @@ Here are the steps:
 https://github.com/kary4/divituts/wiki/How-to-add-additional-CSS-classes-to-divi-modules 
 So, any modules that will be added to the Row will have the same zoom effect. 
 
-2. Next add the following script to the [b]wp-admin>divi>theme options>Integration>Add code to the < head > of your blog [/b]option:
+2. Now you need to reduce the default width of your Row so it can be increased later. Fortunately you can define it under default Divi Advanced Design tab. Can you please check the attachment below to see what I exactly mean:
+
+![section options](http://i.imgur.com/9IXWLPh.jpg)
+
+
+3. Next add the following script to the [b]wp-admin>divi>theme options>Integration>Add code to the < head > of your blog [/b]option:
 
 ```
 <script>
@@ -40,9 +45,6 @@ jQuery(window).scrollTop();
 ```
 But before running the code don't forget to scroll to the element that you want to get the position.
 
-3. Now you need to reduce the default width of your Row so it can be increased later. Fortunately you can define it under default Divi Advanced Design tab. Can you please check the attachment below to see what I exactly mean:
-
-![section options](http://i.imgur.com/9IXWLPh.jpg)
 
 4. Next add the following code to the Custom CSS field under wp admin>theme options>general settings:
 ```
