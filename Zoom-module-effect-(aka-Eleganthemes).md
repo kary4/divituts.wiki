@@ -26,7 +26,7 @@ jQuery('.cta-zoom').addClass('active');
 
 } else {
 
-jQuery('.cta-zoom').removeClass('zoom-module');
+jQuery('.cta-zoom').removeClass('active');
 
 }
 
