@@ -2,7 +2,7 @@ Here is a small tutorial that explains how to get similar effect like you can se
 
 Here are the steps:
 
-1. To catch only certain module that we want to apply the effect to let's firstly add an additional css class to the Row that contains our CTA module (actually it can be any module you need. In my case I added `cta-zoom`). If you don't quite understand how you can add some more CSS classes please refer to this tutorial:
+1. To catch only certain module that we want to apply the effect to let's firstly add an additional css class to the Row that contains our CTA module (actually it can be any module you need. In my case I added Call To Action module). If you don't quite understand how you can add some more CSS classes please refer to this tutorial:
 https://github.com/kary4/divituts/wiki/How-to-add-additional-CSS-classes-to-divi-modules 
 So, any modules that will be added to the Row will have the same zoom effect. 
 
