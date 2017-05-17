@@ -46,3 +46,43 @@ CSS:
 .et_pb_fullwidth_menu .et_mobile_menu .visible > ul.sub-menu { display: block !important; visibility: visible !important; }
 </style>
 ```
+
+Collapse/Uncollapse menu links that have sub-items:
+```
+<script type="text/javascript">
+(function($) {
+
+	function setup_collapsible_submenus() {
+		var $menu = $('#mobile_menu'),
+		top_level_link = '#mobile_menu .menu-item-has-children > a';
+
+		$menu.find('a').each(function() {
+			$(this).off('click');
+
+			if ( ! $(this).siblings('.sub-menu').length ) {
+				$(this).on('click', function(event) {
+					$(this).parents('.mobile_nav').trigger('click');
+				});
+			} else {
+				$(this).on('click', function(event) {
+					if ($(this).data("firstClicked") === true) {
+						$(this).data("firstClicked", false);	
+					} else {
+						event.preventDefault();
+						$(this).data("firstClicked", true);
+						$(this).parent().toggleClass('visible');
+					}
+				});
+			}
+		});
+	}
+
+	$(window).load(function() {
+		setTimeout(function() {
+			setup_collapsible_submenus();
+		}, 700);
+	});
+
+})(jQuery);
+</script>
+```
