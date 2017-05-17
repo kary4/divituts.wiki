@@ -47,7 +47,7 @@ CSS:
 </style>
 ```
 
-Collapse/Uncollapse menu links that have sub-items:
+Collapse/Uncollapse menu links that have sub-items (works only for default divi menu):
 ```
 <script type="text/javascript">
 (function($) {
