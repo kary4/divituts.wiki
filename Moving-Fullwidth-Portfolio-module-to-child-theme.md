@@ -543,7 +543,20 @@ function divi_child_theme_setup() {
 add_action( 'wp', 'divi_child_theme_setup', 9999 );
 ```
 
-Now you can modify the code in the cfwpm.php file the way you like. For example if you want to modify the default thumbnail size then modify this code
+Now you can modify the code in the cfwpm.php file the way you like. For example:
+
+If you want to modify the main query and display the projects by alphabetical order then search for this line
+```
+$args['posts_per_page'] = $posts_number;
+```
+And replace it with:
+```
+$args['posts_per_page'] = $posts_number;
+$args['orderby'] = 'title';
+$args['order'] = 'ASC';
+```
+
+If you want to modify the default thumbnail size then modify this code
 ```
 $width = 320;
 ```
