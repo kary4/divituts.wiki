@@ -36,6 +36,34 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 
 		$this->main_css_element = '%%order_class%%';
 
+		$this->options_toggles = array(
+			'general'  => array(
+				'toggles' => array(
+					'main_content' => esc_html__( 'Content', 'et_builder' ),
+					'elements'     => esc_html__( 'Elements', 'et_builder' ),
+				),
+			),
+			'advanced' => array(
+				'toggles' => array(
+					'layout'   => esc_html__( 'Layout', 'et_builder' ),
+					'overlay'  => esc_html__( 'Overlay', 'et_builder' ),
+					'rotation' => esc_html__( 'Rotation', 'et_builder' ),
+					'text'     => array(
+						'title'    => esc_html__( 'Text', 'et_builder' ),
+						'priority' => 49,
+					),
+				),
+			),
+			'custom_css' => array(
+				'toggles' => array(
+					'animation' => array(
+						'title'    => esc_html__( 'Animation', 'et_builder' ),
+						'priority' => 90,
+					),
+				),
+			),
+		);
+
 		$this->advanced_options = array(
 			'fonts' => array(
 				'title'   => array(
@@ -108,6 +136,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'type'            => 'text',
 				'option_category' => 'basic_option',
 				'description'     => esc_html__( 'Title displayed above the portfolio.', 'et_builder' ),
+				'toggle_slug'     => 'main_content',
 			),
 			'fullwidth' => array(
 				'label'             => esc_html__( 'Layout', 'et_builder' ),
@@ -120,26 +149,30 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'affects'           => array(
 					'auto',
 				),
-				'description'        => esc_html__( 'Choose your desired portfolio layout style.', 'et_builder' ),
+				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'layout',
+				'description'       => esc_html__( 'Choose your desired portfolio layout style.', 'et_builder' ),
 			),
 			'include_categories' => array(
-				'label'           => esc_html__( 'Include Categories', 'et_builder' ),
-				'renderer'        => 'et_builder_include_categories_option',
-				'option_category' => 'basic_option',
-				'description'     => esc_html__( 'Select the categories that you would like to include in the feed.', 'et_builder' ),
+				'label'            => esc_html__( 'Include Categories', 'et_builder' ),
+				'renderer'         => 'et_builder_include_categories_option',
+				'option_category'  => 'basic_option',
+				'description'      => esc_html__( 'Select the categories that you would like to include in the feed.', 'et_builder' ),
 				'computed_affects' => array(
 					'__projects',
 				),
-				'taxonomy_name' => 'project_category',
+				'taxonomy_name'    => 'project_category',
+				'toggle_slug'      => 'main_content',
 			),
 			'posts_number' => array(
-				'label'           => esc_html__( 'Posts Number', 'et_builder' ),
-				'type'            => 'text',
-				'option_category' => 'configuration',
-				'description'     => esc_html__( 'Control how many projects are displayed. Leave blank or use 0 to not limit the amount.', 'et_builder' ),
+				'label'            => esc_html__( 'Posts Number', 'et_builder' ),
+				'type'             => 'text',
+				'option_category'  => 'configuration',
+				'description'      => esc_html__( 'Control how many projects are displayed. Leave blank or use 0 to not limit the amount.', 'et_builder' ),
 				'computed_affects' => array(
 					'__projects',
 				),
+				'toggle_slug'      => 'main_content',
 			),
 			'show_title' => array(
 				'label'             => esc_html__( 'Show Title', 'et_builder' ),
@@ -149,7 +182,8 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 					'on'  => esc_html__( 'Yes', 'et_builder' ),
 					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Turn project titles on or off.', 'et_builder' ),
+				'toggle_slug'       => 'elements',
+				'description'       => esc_html__( 'Turn project titles on or off.', 'et_builder' ),
 			),
 			'show_date' => array(
 				'label'             => esc_html__( 'Show Date', 'et_builder' ),
@@ -159,7 +193,8 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 					'on'  => esc_html__( 'Yes', 'et_builder' ),
 					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Turn the date display on or off.', 'et_builder' ),
+				'toggle_slug'       => 'elements',
+				'description'       => esc_html__( 'Turn the date display on or off.', 'et_builder' ),
 			),
 			'background_layout' => array(
 				'label'             => esc_html__( 'Text Color', 'et_builder' ),
@@ -169,7 +204,9 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 					'light'  => esc_html__( 'Dark', 'et_builder' ),
 					'dark' => esc_html__( 'Light', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
+				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'text',
+				'description'       => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
 			),
 			'auto' => array(
 				'label'             => esc_html__( 'Automatic Carousel Rotation', 'et_builder' ),
@@ -182,14 +219,18 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'affects'           => array(
 					'auto_speed',
 				),
-				'depends_show_if' => 'on',
-				'description'        => esc_html__( 'If you the carousel layout option is chosen and you would like the carousel to slide automatically, without the visitor having to click the next button, enable this option and then adjust the rotation speed below if desired.', 'et_builder' ),
+				'depends_show_if'   => 'on',
+				'tab_slug'          => 'custom_css',
+				'toggle_slug'       => 'animation',
+				'description'       => esc_html__( 'If you the carousel layout option is chosen and you would like the carousel to slide automatically, without the visitor having to click the next button, enable this option and then adjust the rotation speed below if desired.', 'et_builder' ),
 			),
 			'auto_speed' => array(
 				'label'             => esc_html__( 'Automatic Carousel Rotation Speed (in ms)', 'et_builder' ),
 				'type'              => 'text',
 				'option_category'   => 'configuration',
 				'depends_default'   => true,
+				'tab_slug'          => 'custom_css',
+				'toggle_slug'       => 'animation',
 				'description'       => esc_html__( "Here you can designate how fast the carousel rotates, if 'Automatic Carousel Rotation' option is enabled above. The higher the number the longer the pause between each rotation. (Ex. 1000 = 1 sec)", 'et_builder' ),
 			),
 			'zoom_icon_color' => array(
@@ -197,12 +238,14 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'type'              => 'color',
 				'custom_color'      => true,
 				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 			),
 			'hover_overlay_color' => array(
 				'label'             => esc_html__( 'Hover Overlay Color', 'et_builder' ),
 				'type'              => 'color-alpha',
 				'custom_color'      => true,
 				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 			),
 			'hover_icon' => array(
 				'label'               => esc_html__( 'Hover Icon Picker', 'et_builder' ),
@@ -212,6 +255,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'renderer'            => 'et_pb_get_font_icon_list',
 				'renderer_with_field' => true,
 				'tab_slug'            => 'advanced',
+				'toggle_slug'         => 'overlay',
 			),
 			'disabled_on' => array(
 				'label'           => esc_html__( 'Disable on', 'et_builder' ),
@@ -224,17 +268,21 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'additional_att'  => 'disable_on',
 				'option_category' => 'configuration',
 				'description'     => esc_html__( 'This will disable the module on selected devices', 'et_builder' ),
+				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'visibility',
 			),
 			'admin_label' => array(
 				'label'       => esc_html__( 'Admin Label', 'et_builder' ),
 				'type'        => 'text',
 				'description' => esc_html__( 'This will change the label of the module in the builder for easy identification.', 'et_builder' ),
+				'toggle_slug' => 'admin_label',
 			),
 			'module_id' => array(
 				'label'           => esc_html__( 'CSS ID', 'et_builder' ),
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'classes',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
 			'module_class' => array(
@@ -242,6 +290,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'classes',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
 			'__projects'          => array(
