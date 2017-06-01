@@ -2,7 +2,13 @@
 ```
 Make sure you fill in all required fields.
 ```
+or
+```
+Please refresh the page and try again
+```
+
 make sure there is no any space between words in the Field ID option.
+
 Check the following screen cast to see how you can fix it:
 https://www.youtube.com/watch?v=ZlivJpDyIHY&feature=youtu.be&hd=1
 
