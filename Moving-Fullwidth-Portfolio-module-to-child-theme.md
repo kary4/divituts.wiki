@@ -547,13 +547,13 @@ Now you can modify the code in the cfwpm.php file the way you like. For example:
 
 If you want to modify the main query and display the projects by alphabetical order then search for this line
 ```
-$args['posts_per_page'] = $posts_number;
+$query_args['posts_per_page'] = $args['posts_number'];
 ```
 And replace it with:
 ```
-$args['posts_per_page'] = $posts_number;
-$args['orderby'] = 'title';
-$args['order'] = 'ASC';
+$query_args['posts_per_page'] = $args['posts_number'];
+$query_args['orderby'] = 'title';
+$query_args['order'] = 'ASC';
 ```
 
 If you want to modify the default thumbnail size then modify this code
