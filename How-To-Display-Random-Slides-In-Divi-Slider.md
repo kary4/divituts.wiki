@@ -1,6 +1,7 @@
 To display random slides in a slider:
 
-`<script type="text/javascript">
+```
+<script type="text/javascript">
 (function($) {
     $(document).ready(function(){
         var slides = document.querySelector('.random-slider .et_pb_slides');
@@ -11,4 +12,5 @@ To display random slides in a slider:
         }        
     });
 })(jQuery);
-</script>`
+</script>
+```
