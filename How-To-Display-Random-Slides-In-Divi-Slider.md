@@ -1,4 +1,5 @@
 To display random slides in a slider:
+
 `<script type="text/javascript">
 (function($) {
     $(document).ready(function(){
