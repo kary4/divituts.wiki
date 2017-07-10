@@ -40,6 +40,26 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 		);
 
 		$this->main_css_element = '%%order_class%%.et_pb_filterable_portfolio';
+
+		$this->options_toggles = array(
+			'general'  => array(
+				'toggles' => array(
+					'main_content' => esc_html__( 'Content', 'et_builder' ),
+					'elements'     => esc_html__( 'Elements', 'et_builder' ),
+				),
+			),
+			'advanced' => array(
+				'toggles' => array(
+					'layout'  => esc_html__( 'Layout', 'et_builder' ),
+					'overlay' => esc_html__( 'Overlay', 'et_builder' ),
+					'text'    => array(
+						'title'    => esc_html__( 'Text', 'et_builder' ),
+						'priority' => 49,
+					),
+				),
+			),
+		);
+
 		$this->advanced_options = array(
 			'fonts' => array(
 				'title'   => array(
@@ -50,18 +70,18 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 						'important' => 'all',
 					),
 				),
-				'caption' => array(
-					'label'    => esc_html__( 'Meta', 'et_builder' ),
-					'css'      => array(
-						'main' => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a",
-					),
-				),
 				'filter' => array(
 					'label'    => esc_html__( 'Filter', 'et_builder' ),
 					'css'      => array(
 						'main' => "{$this->main_css_element} .et_pb_portfolio_filter",
 						'plugin_main' => "{$this->main_css_element} .et_pb_portfolio_filter, {$this->main_css_element} .et_pb_portfolio_filter a",
 						'color' => "{$this->main_css_element} .et_pb_portfolio_filter a",
+					),
+				),
+				'caption' => array(
+					'label'    => esc_html__( 'Meta', 'et_builder' ),
+					'css'      => array(
+						'main' => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a",
 					),
 				),
 			),
@@ -133,10 +153,12 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					'zoom_icon_color',
 					'hover_overlay_color',
 				),
-				'description'        => esc_html__( 'Choose your desired portfolio layout style.', 'et_builder' ),
+				'description'      => esc_html__( 'Choose your desired portfolio layout style.', 'et_builder' ),
 				'computed_affects' => array(
 					'__projects',
 				),
+				'tab_slug'         => 'advanced',
+				'toggle_slug'      => 'layout',
 			),
 			'posts_number' => array(
 				'label'            => esc_html__( 'Posts Number', 'et_builder' ),
@@ -146,6 +168,7 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				'computed_affects' => array(
 					'__projects',
 				),
+				'toggle_slug'      => 'main_content',
 			),
 			'include_categories' => array(
 				'label'            => esc_html__( 'Include Categories', 'et_builder' ),
@@ -156,7 +179,8 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					'__project_terms',
 					'__projects',
 				),
-				'taxonomy_name' => 'project_category',
+				'taxonomy_name'    => 'project_category',
+				'toggle_slug'      => 'main_content',
 			),
 			'show_title' => array(
 				'label'             => esc_html__( 'Show Title', 'et_builder' ),
@@ -166,7 +190,8 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					'on'  => esc_html__( 'Yes', 'et_builder' ),
 					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Turn project titles on or off.', 'et_builder' ),
+				'toggle_slug'       => 'elements',
+				'description'       => esc_html__( 'Turn project titles on or off.', 'et_builder' ),
 			),
 			'show_categories' => array(
 				'label'             => esc_html__( 'Show Categories', 'et_builder' ),
@@ -176,7 +201,8 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					'on'  => esc_html__( 'Yes', 'et_builder' ),
 					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Turn the category links on or off.', 'et_builder' ),
+				'toggle_slug'       => 'elements',
+				'description'       => esc_html__( 'Turn the category links on or off.', 'et_builder' ),
 			),
 			'show_pagination' => array(
 				'label'             => esc_html__( 'Show Pagination', 'et_builder' ),
@@ -186,7 +212,8 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					'on'  => esc_html__( 'Yes', 'et_builder' ),
 					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Enable or disable pagination for this feed.', 'et_builder' ),
+				'toggle_slug'       => 'elements',
+				'description'       => esc_html__( 'Enable or disable pagination for this feed.', 'et_builder' ),
 			),
 			'background_layout' => array(
 				'label'           => esc_html__( 'Text Color', 'et_builder' ),
@@ -196,7 +223,9 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					'light'  => esc_html__( 'Dark', 'et_builder' ),
 					'dark' => esc_html__( 'Light', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
+				'tab_slug'        => 'advanced',
+				'toggle_slug'     => 'text',
+				'description'     => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
 			),
 			'hover_icon' => array(
 				'label'               => esc_html__( 'Hover Icon Picker', 'et_builder' ),
@@ -207,13 +236,15 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				'renderer_with_field' => true,
 				'depends_show_if'     => 'off',
 				'tab_slug'            => 'advanced',
+				'toggle_slug'         => 'overlay',
 			),
 			'zoom_icon_color' => array(
 				'label'             => esc_html__( 'Zoom Icon Color', 'et_builder' ),
-				'type'              => 'color',
+				'type'              => 'color-alpha',
 				'custom_color'      => true,
-				'depends_show_if'     => 'off',
+				'depends_show_if'   => 'off',
 				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 			),
 			'hover_overlay_color' => array(
 				'label'             => esc_html__( 'Hover Overlay Color', 'et_builder' ),
@@ -221,6 +252,7 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				'custom_color'      => true,
 				'depends_show_if'   => 'off',
 				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 			),
 			'__project_terms' => array(
 				'type'                => 'computed',
@@ -250,17 +282,21 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				'additional_att'  => 'disable_on',
 				'option_category' => 'configuration',
 				'description'     => esc_html__( 'This will disable the module on selected devices', 'et_builder' ),
+				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'visibility',
 			),
 			'admin_label' => array(
 				'label'       => esc_html__( 'Admin Label', 'et_builder' ),
 				'type'        => 'text',
 				'description' => esc_html__( 'This will change the label of the module in the builder for easy identification.', 'et_builder' ),
+				'toggle_slug' => 'admin_label',
 			),
 			'module_id' => array(
 				'label'           => esc_html__( 'CSS ID', 'et_builder' ),
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'classes',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
 			'module_class' => array(
@@ -268,6 +304,7 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'classes',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
 		);
@@ -478,11 +515,14 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 					$height = (int) apply_filters( 'et_pb_portfolio_image_height', $height );
 					$classtext = 'on' === $fullwidth ? 'et_pb_post_main_image' : '';
 					$titletext = get_the_title();
+					$permalink = get_permalink();
+					$post_meta = get_the_term_list( get_the_ID(), 'project_category', '', ', ' );
 					$thumbnail = get_thumbnail( $width, $height, $classtext, $titletext, $titletext, false, 'Blogimage' );
 					$thumb = $thumbnail["thumb"];
 
+
 					if ( '' !== $thumb ) : ?>
-						<a href="<?php esc_url( the_permalink() ); ?>">
+						<a href="<?php echo esc_url( $permalink ); ?>">
 						<?php if ( 'on' !== $fullwidth ) : ?>
 							<span class="et_portfolio_image">
 						<?php endif; ?>
@@ -510,11 +550,11 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 				?>
 
 				<?php if ( 'on' === $show_title ) : ?>
-					<h2><a href="<?php esc_url( the_permalink() ); ?>"><?php the_title(); ?></a></h2>
+					<h2><a href="<?php echo esc_url( $permalink ); ?>"><?php echo $titletext; ?></a></h2>
 				<?php endif; ?>
 
 				<?php if ( 'on' === $show_categories ) : ?>
-					<p class="post-meta"><?php echo get_the_term_list( get_the_ID(), 'project_category', '', ', ' ); ?></p>
+					<p class="post-meta"><?php echo $post_meta; ?></p>
 				<?php endif; ?>
 
 				</div><!-- .et_pb_portfolio_item -->
@@ -546,10 +586,15 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 		}
 		$category_filters .= '</ul>';
 
+		$video_background = $this->video_background();
+		$parallax_image_background = $this->get_parallax_image_background();
+
 		$class = " et_pb_module et_pb_bg_layout_{$background_layout}";
 
 		$output = sprintf(
-			'<div%5$s class="et_pb_filterable_portfolio et_pb_portfolio %1$s%4$s%6$s" data-posts-number="%7$d"%10$s>
+			'<div%5$s class="et_pb_filterable_portfolio et_pb_portfolio %1$s%4$s%6$s%11$s%13$s" data-posts-number="%7$d"%10$s>
+				%14$s
+				%12$s
 				<div class="et_pb_portfolio_filters clearfix">%2$s</div><!-- .et_pb_portfolio_filters -->
 
 				<div class="et_pb_portfolio_items_wrapper %8$s">
@@ -566,7 +611,11 @@ class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module {
 			esc_attr( $posts_number),
 			('on' === $show_pagination ? '' : 'no_pagination' ),
 			('on' === $show_pagination ? '<div class="et_pb_portofolio_pagination"></div>' : '' ),
-			is_rtl() ? ' data-rtl="true"' : ''
+			is_rtl() ? ' data-rtl="true"' : '',
+			'' !== $video_background ? ' et_pb_section_video et_pb_preload' : '',
+			$video_background,
+			'' !== $parallax_image_background ? ' et_pb_section_parallax' : '',
+			$parallax_image_background
 		);
 
 		return $output;
