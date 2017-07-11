@@ -235,7 +235,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 			),
 			'zoom_icon_color' => array(
 				'label'             => esc_html__( 'Zoom Icon Color', 'et_builder' ),
-				'type'              => 'color',
+				'type'              => 'color-alpha',
 				'custom_color'      => true,
 				'tab_slug'          => 'advanced',
 				'toggle_slug'       => 'overlay',
@@ -398,9 +398,11 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 
 		$module_class = ET_Builder_Element::add_module_order_class( $module_class, $function_name );
 
+		$zoom_and_hover_selector = '.et_pb_fullwidth_portfolio%%order_class%% .et_pb_portfolio_image';
+
 		if ( '' !== $zoom_icon_color ) {
 			ET_Builder_Element::set_style( $function_name, array(
-				'selector'    => '%%order_class%% .et_overlay:before',
+				'selector'    => "{$zoom_and_hover_selector} .et_overlay:before",
 				'declaration' => sprintf(
 					'color: %1$s !important;',
 					esc_html( $zoom_icon_color )
@@ -410,7 +412,7 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 
 		if ( '' !== $hover_overlay_color ) {
 			ET_Builder_Element::set_style( $function_name, array(
-				'selector'    => '%%order_class%% .et_overlay',
+				'selector'    => "{$zoom_and_hover_selector} .et_overlay",
 				'declaration' => sprintf(
 					'background-color: %1$s;
 					border-color: %1$s;',
@@ -499,10 +501,15 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 
 		$posts = ob_get_clean();
 
+		$video_background = $this->video_background();
+		$parallax_image_background = $this->get_parallax_image_background();
+
 		$class = " et_pb_module et_pb_bg_layout_{$background_layout}";
 
 		$output = sprintf(
-			'<div%4$s class="et_pb_fullwidth_portfolio %1$s%3$s%5$s" data-auto-rotate="%6$s" data-auto-rotate-speed="%7$s">
+			'<div%4$s class="et_pb_fullwidth_portfolio %1$s%3$s%5$s%9$s%11$s" data-auto-rotate="%6$s" data-auto-rotate-speed="%7$s">
+				%12$s
+				%10$s
 				%8$s
 				<div class="et_pb_portfolio_items clearfix" data-portfolio-columns="">
 					%2$s
@@ -515,7 +522,11 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module {
 			( '' !== $module_class ? sprintf( ' %1$s', esc_attr( $module_class ) ) : '' ),
 			( '' !== $auto && in_array( $auto, array('on', 'off') ) ? esc_attr( $auto ) : 'off' ),
 			( '' !== $auto_speed && is_numeric( $auto_speed ) ? esc_attr( $auto_speed ) : '7000' ),
-			( '' !== $title ? sprintf( '<h2>%s</h2>', esc_html( $title ) ) : '' )
+			( '' !== $title ? sprintf( '<h2>%s</h2>', esc_html( $title ) ) : '' ),
+			'' !== $video_background ? ' et_pb_section_video et_pb_preload' : '',
+			$video_background,
+			'' !== $parallax_image_background ? ' et_pb_section_parallax' : '',
+			$parallax_image_background
 		);
 
 		return $output;
