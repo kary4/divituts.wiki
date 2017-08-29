@@ -57,21 +57,36 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 		);
 
 		$this->main_css_element = '%%order_class%% .et_pb_post';
+
+		$this->options_toggles = array(
+			'general'  => array(
+				'toggles' => array(
+					'main_content' => esc_html__( 'Content', 'et_builder' ),
+					'elements'     => esc_html__( 'Elements', 'et_builder' ),
+					'background'   => esc_html__( 'Background', 'et_builder' ),
+				),
+			),
+			'advanced' => array(
+				'toggles' => array(
+					'layout'  => esc_html__( 'Layout', 'et_builder' ),
+					'overlay' => esc_html__( 'Overlay', 'et_builder' ),
+					'text'    => array(
+						'title'    => esc_html__( 'Text', 'et_builder' ),
+						'priority' => 49,
+					),
+				),
+			),
+		);
+
 		$this->advanced_options = array(
 			'fonts' => array(
 				'header' => array(
 					'label'    => esc_html__( 'Header', 'et_builder' ),
 					'css'      => array(
 						'main' => "{$this->main_css_element} .entry-title",
+						'color' => "{$this->main_css_element} .entry-title a",
 						'plugin_main' => "{$this->main_css_element} .entry-title, {$this->main_css_element} .entry-title a",
 						'important' => 'all',
-					),
-				),
-				'meta' => array(
-					'label'    => esc_html__( 'Meta', 'et_builder' ),
-					'css'      => array(
-						'main'        => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a",
-						'plugin_main' => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a, {$this->main_css_element} .post-meta span",
 					),
 				),
 				'body'   => array(
@@ -81,6 +96,13 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 						'color'       => "{$this->main_css_element}, {$this->main_css_element} .post-content *",
 						'line_height' => "{$this->main_css_element} p",
 						'plugin_main' => "{$this->main_css_element}, %%order_class%%.et_pb_bg_layout_light .et_pb_post .post-content p, %%order_class%%.et_pb_bg_layout_dark .et_pb_post .post-content p, %%order_class%%.et_pb_bg_layout_light .et_pb_post a.more-link, %%order_class%%.et_pb_bg_layout_dark .et_pb_post a.more-link",
+					),
+				),
+				'meta' => array(
+					'label'    => esc_html__( 'Meta', 'et_builder' ),
+					'css'      => array(
+						'main'        => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a",
+						'plugin_main' => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a, {$this->main_css_element} .post-meta span",
 					),
 				),
 			),
@@ -94,11 +116,11 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 		$this->custom_css_options = array(
 			'title' => array(
 				'label'    => esc_html__( 'Title', 'et_builder' ),
-				'selector' => '.et_pb_post .entry-title',
+				'selector' => '.entry-title',
 			),
 			'post_meta' => array(
 				'label'    => esc_html__( 'Post Meta', 'et_builder' ),
-				'selector' => '.et_pb_post .post-meta',
+				'selector' => '.post-meta',
 			),
 			'pagenavi' => array(
 				'label'    => esc_html__( 'Pagenavi', 'et_builder' ),
@@ -110,7 +132,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 			),
 			'read_more' => array(
 				'label'    => esc_html__( 'Read More Button', 'et_builder' ),
-				'selector' => '.et_pb_post .more-link',
+				'selector' => '.more-link',
 			),
 		);
 	}
@@ -134,6 +156,8 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'tab_slug'           => 'advanced',
+				'toggle_slug'        => 'layout',
 			),
 			'posts_number' => array(
 				'label'             => esc_html__( 'Posts Number', 'et_builder' ),
@@ -143,6 +167,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'       => 'main_content',
 			),
 			'include_categories' => array(
 				'label'            => esc_html__( 'Include Categories', 'et_builder' ),
@@ -152,7 +177,8 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'use_terms' => false,
 				),
 				'description'      => esc_html__( 'Choose which categories you would like to include in the feed.', 'et_builder' ),
-				'computed_affects'   => array(
+				'toggle_slug'      => 'main_content',
+				'computed_affects' => array(
 					'__posts',
 				),
 			),
@@ -161,7 +187,8 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'type'              => 'text',
 				'option_category'   => 'configuration',
 				'description'       => esc_html__( 'If you would like to adjust the date format, input the appropriate PHP date format here.', 'et_builder' ),
-				'computed_affects'   => array(
+				'toggle_slug'       => 'main_content',
+				'computed_affects'  => array(
 					'__posts',
 				),
 			),
@@ -173,10 +200,11 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'on'  => esc_html__( 'Yes', 'et_builder' ),
 					'off' => esc_html__( 'No', 'et_builder' ),
 				),
-				'description'        => esc_html__( 'This will turn thumbnails on and off.', 'et_builder' ),
-				'computed_affects'   => array(
+				'description'       => esc_html__( 'This will turn thumbnails on and off.', 'et_builder' ),
+				'computed_affects'  => array(
 					'__posts',
 				),
+				'toggle_slug'       => 'elements',
 			),
 			'show_content' => array(
 				'label'             => esc_html__( 'Content', 'et_builder' ),
@@ -189,8 +217,9 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'affects'           => array(
 					'show_more',
 				),
-				'description'        => esc_html__( 'Showing the full content will not truncate your posts on the index page. Showing the excerpt will only display your excerpt text.', 'et_builder' ),
-				'computed_affects'   => array(
+				'description'       => esc_html__( 'Showing the full content will not truncate your posts on the index page. Showing the excerpt will only display your excerpt text.', 'et_builder' ),
+				'toggle_slug'       => 'main_content',
+				'computed_affects'  => array(
 					'__posts',
 				),
 			),
@@ -207,6 +236,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'       => 'elements',
 			),
 			'show_author' => array(
 				'label'             => esc_html__( 'Show Author', 'et_builder' ),
@@ -220,6 +250,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'        => 'elements',
 			),
 			'show_date' => array(
 				'label'             => esc_html__( 'Show Date', 'et_builder' ),
@@ -233,6 +264,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'        => 'elements',
 			),
 			'show_categories' => array(
 				'label'             => esc_html__( 'Show Categories', 'et_builder' ),
@@ -246,6 +278,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'        => 'elements',
 			),
 			'show_comments' => array(
 				'label'             => esc_html__( 'Show Comment Count', 'et_builder' ),
@@ -259,6 +292,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'        => 'elements',
 			),
 			'show_pagination' => array(
 				'label'             => esc_html__( 'Show Pagination', 'et_builder' ),
@@ -272,13 +306,15 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'toggle_slug'        => 'elements',
 			),
 			'offset_number' => array(
-				'label'           => esc_html__( 'Offset Number', 'et_builder' ),
-				'type'            => 'text',
-				'option_category' => 'configuration',
-				'description'     => esc_html__( 'Choose how many posts you would like to offset by', 'et_builder' ),
-				'computed_affects'   => array(
+				'label'            => esc_html__( 'Offset Number', 'et_builder' ),
+				'type'             => 'text',
+				'option_category'  => 'configuration',
+				'description'      => esc_html__( 'Choose how many posts you would like to offset by', 'et_builder' ),
+				'toggle_slug'      => 'main_content',
+				'computed_affects' => array(
 					'__posts',
 				),
 			),
@@ -299,12 +335,16 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'computed_affects'   => array(
 					'__posts',
 				),
+				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 			),
 			'overlay_icon_color' => array(
 				'label'             => esc_html__( 'Overlay Icon Color', 'et_builder' ),
-				'type'              => 'color',
+				'type'              => 'color-alpha',
 				'custom_color'      => true,
 				'depends_show_if'   => 'on',
+				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 				'description'       => esc_html__( 'Here you can define a custom color for the overlay icon', 'et_builder' ),
 			),
 			'hover_overlay_color' => array(
@@ -312,6 +352,8 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'type'              => 'color-alpha',
 				'custom_color'      => true,
 				'depends_show_if'   => 'on',
+				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'overlay',
 				'description'       => esc_html__( 'Here you can define a custom color for the overlay', 'et_builder' ),
 			),
 			'hover_icon' => array(
@@ -323,7 +365,9 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'renderer_with_field' => true,
 				'depends_show_if'     => 'on',
 				'description'         => esc_html__( 'Here you can define a custom icon for the overlay', 'et_builder' ),
-				'computed_affects'   => array(
+				'tab_slug'            => 'advanced',
+				'toggle_slug'         => 'overlay',
+				'computed_affects'    => array(
 					'__posts',
 				),
 			),
@@ -336,13 +380,15 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'dark'  => esc_html__( 'Light', 'et_builder' ),
 				),
 				'depends_default' => true,
-				'description' => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
+				'tab_slug'        => 'advanced',
+				'toggle_slug'     => 'text',
+				'description'     => esc_html__( 'Here you can choose whether your text should be light or dark. If you are working with a dark background, then your text should be light. If your background is light, then your text should be set to dark.', 'et_builder' ),
 			),
 			'masonry_tile_background_color' => array(
 				'label'             => esc_html__( 'Grid Tile Background Color', 'et_builder' ),
 				'type'              => 'color-alpha',
 				'custom_color'      => true,
-				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'background',
 				'depends_show_if'   => 'off',
 				'depends_to'        => array(
 					'fullwidth'
@@ -357,6 +403,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'on'  => esc_html__( 'On', 'et_builder' ),
 				),
 				'tab_slug'          => 'advanced',
+				'toggle_slug'       => 'layout',
 				'depends_show_if'   => 'off',
 				'depends_to'        => array(
 					'fullwidth'
@@ -373,17 +420,21 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'additional_att'  => 'disable_on',
 				'option_category' => 'configuration',
 				'description'     => esc_html__( 'This will disable the module on selected devices', 'et_builder' ),
+				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'visibility',
 			),
 			'admin_label' => array(
 				'label'       => esc_html__( 'Admin Label', 'et_builder' ),
 				'type'        => 'text',
 				'description' => esc_html__( 'This will change the label of the module in the builder for easy identification.', 'et_builder' ),
+				'toggle_slug' => 'admin_label',
 			),
 			'module_id' => array(
 				'label'           => esc_html__( 'CSS ID', 'et_builder' ),
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'classes',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
 			'module_class' => array(
@@ -391,6 +442,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'type'            => 'text',
 				'option_category' => 'configuration',
 				'tab_slug'        => 'custom_css',
+				'toggle_slug'     => 'classes',
 				'option_class'    => 'et_pb_custom_css_regular',
 			),
 			'__posts' => array(
@@ -412,6 +464,9 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'offset_number',
 					'use_overlay',
 					'hover_icon',
+				),
+				'computed_minimum' => array(
+					'posts_number',
 				),
 			),
 		);
@@ -645,7 +700,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 										),
 										(
 											'on' === $args['show_comments']
-												? sprintf( esc_html( _nx( '1 Comment', '%s Comments', get_comments_number(), 'number of comments', 'et_builder' ) ), number_format_i18n( get_comments_number() ) )
+												? sprintf( esc_html( _nx( '%s Comment', '%s Comments', get_comments_number(), 'number of comments', 'et_builder' ) ), number_format_i18n( get_comments_number() ) )
 												: ''
 										)
 									);
@@ -998,7 +1053,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 							),
 							(
 								'on' === $show_comments
-									? sprintf( esc_html( _nx( '1 Comment', '%s Comments', get_comments_number(), 'number of comments', 'et_builder' ) ), number_format_i18n( get_comments_number() ) )
+									? sprintf( esc_html( _nx( '%s Comment', '%s Comments', get_comments_number(), 'number of comments', 'et_builder' ) ), number_format_i18n( get_comments_number() ) )
 									: ''
 							)
 						);
