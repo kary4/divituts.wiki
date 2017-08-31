@@ -29,3 +29,14 @@ jQuery('.et_pb_blog_grid').each(function(){
 }
 }
 ```
+
+Another solution:
+```
+@media only screen and ( min-width: 981px ) {
+.et_pb_column .et_pb_blog_grid[data-columns]::before { content: '4 .column.size-1of4' !important;
+}
+.et_pb_column .column.size-1of4 {
+width:24% !important;
+margin-right:1%;
+}}
+```
