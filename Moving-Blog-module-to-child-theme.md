@@ -6,7 +6,7 @@ Firstly you need to redefine the blog module in child theme and then you can add
 
 ```
 <?php
-class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
+class ET_Builder_Module_Blog extends ET_Builder_Module {
 	function init() {
 		$this->name       = esc_html__( 'Blog', 'et_builder' );
 		$this->slug       = 'et_pb_blog';
@@ -92,7 +92,7 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				'body'   => array(
 					'label'    => esc_html__( 'Body', 'et_builder' ),
 					'css'      => array(
-						'main'        => "{$this->main_css_element}, %%order_class%%.et_pb_bg_layout_light .et_pb_post .post-content p, %%order_class%%.et_pb_bg_layout_dark .et_pb_post .post-content p",
+						'main'        => "{$this->main_css_element} .post-content, %%order_class%%.et_pb_bg_layout_light .et_pb_post .post-content p, %%order_class%%.et_pb_bg_layout_dark .et_pb_post .post-content p",
 						'color'       => "{$this->main_css_element}, {$this->main_css_element} .post-content *",
 						'line_height' => "{$this->main_css_element} p",
 						'plugin_main' => "{$this->main_css_element}, %%order_class%%.et_pb_bg_layout_light .et_pb_post .post-content p, %%order_class%%.et_pb_bg_layout_dark .et_pb_post .post-content p, %%order_class%%.et_pb_bg_layout_light .et_pb_post a.more-link, %%order_class%%.et_pb_bg_layout_dark .et_pb_post a.more-link",
@@ -105,6 +105,20 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 						'plugin_main' => "{$this->main_css_element} .post-meta, {$this->main_css_element} .post-meta a, {$this->main_css_element} .post-meta span",
 					),
 				),
+				'pagination' => array(
+					'label'    => esc_html__( 'Pagination', 'et_builder' ),
+					'css'      => array(
+						'main' => function_exists( 'wp_pagenavi' ) ? "%%order_class%% .wp-pagenavi a, %%order_class%% .wp-pagenavi span" : "%%order_class%% .pagination a",
+						'important'  => function_exists( 'wp_pagenavi' ) ? 'all' : array(),
+						'text_align' => '%%order_class%% .wp-pagenavi',
+					),
+					'hide_text_align' => ! function_exists( 'wp_pagenavi' ),
+				),
+				'options' => array(
+					'pagination_text_align' => array(
+						'options' => et_builder_get_text_orientation_options( array( 'justified' ), array() ),
+					),
+				),
 			),
 			'border' => array(
 				'css'      => array(
@@ -112,6 +126,18 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'important' => 'plugin_only',
 				),
 			),
+			'background' => array(
+				'css' => array(
+					'main' => '%%order_class%%',
+				)
+			),
+			'custom_margin_padding' => array(
+				'css'           => array(
+					'main' => '%%order_class%%',
+				),
+			),
+			'max_width' => array(),
+			'text'      => array(),
 		);
 		$this->custom_css_options = array(
 			'title' => array(
@@ -224,12 +250,12 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				),
 			),
 			'show_more' => array(
-				'label'             => esc_html__( 'Read More Button', 'et_builder' ),
+				'label'             => esc_html__( 'Show Read More Button', 'et_builder' ),
 				'type'              => 'yes_no_button',
 				'option_category'   => 'configuration',
 				'options'           => array(
-					'off' => esc_html__( 'Off', 'et_builder' ),
-					'on'  => esc_html__( 'On', 'et_builder' ),
+					'off' => esc_html__( 'No', 'et_builder' ),
+					'on'  => esc_html__( 'Yes', 'et_builder' ),
 				),
 				'depends_show_if'   => 'off',
 				'description'       => esc_html__( 'Here you can define whether to show "read more" link after the excerpts or not.', 'et_builder' ),
@@ -464,9 +490,17 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 					'offset_number',
 					'use_overlay',
 					'hover_icon',
+					'__page',
 				),
 				'computed_minimum' => array(
 					'posts_number',
+				),
+			),
+			'__page'          => array(
+				'type'              => 'computed',
+				'computed_callback' => array( 'ET_Builder_Module_Blog', 'get_blog_posts' ),
+				'computed_affects'  => array(
+					'__posts',
 				),
 			),
 		);
@@ -557,6 +591,11 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 			$paged = $is_front_page ? get_query_var( 'page' ) : get_query_var( 'paged' );
 		}
 
+		// support pagination in VB
+		if ( isset( $args['__page'] ) ) {
+			$paged = $args['__page'];
+		}
+
 		if ( '' !== $args['include_categories'] ) {
 			$query_args['cat'] = $args['include_categories'];
 		}
@@ -593,6 +632,9 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 		ob_start();
 
 		if ( $query->have_posts() ) {
+			if ( 'on' !== $args['fullwidth'] ) {
+				echo '<div class="et_pb_salvattore_content" data-columns>';
+			}
 
 			while( $query->have_posts() ) {
 				$query->the_post();
@@ -776,6 +818,10 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 				$et_fb_processing_shortcode_object = $global_processing_original_value;
 			} // endwhile
 
+			if ( 'on' !== $args['fullwidth'] ) {
+				echo '</div>';
+			}
+
 			if ( 'on' === $args['show_pagination'] && ! $is_search ) {
 				// echo '</div> <!-- .et_pb_posts -->'; // @todo this causes closing tag issue
 
@@ -849,9 +895,15 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 
 		global $paged;
 
-		$module_class = ET_Builder_Element::add_module_order_class( $module_class, $function_name );
+		$module_class              = ET_Builder_Element::add_module_order_class( $module_class, $function_name );
+		$video_background          = $this->video_background();
+		$parallax_image_background = $this->get_parallax_image_background();
 
 		$container_is_closed = false;
+
+		// some themes do not include these styles/scripts so we need to enqueue them in this module to support audio post format
+		wp_enqueue_style( 'wp-mediaelement' );
+		wp_enqueue_script( 'wp-mediaelement' );
 
 		// remove all filters from WP audio shortcode to make sure current theme doesn't add any elements into audio module
 		remove_all_filters( 'wp_audio_shortcode_library' );
@@ -951,6 +1003,10 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 		query_posts( $args );
 
 		if ( have_posts() ) {
+			if ( 'off' === $fullwidth ) {
+				echo '<div class="et_pb_salvattore_content" data-columns>';
+			}
+
 			while ( have_posts() ) {
 				the_post();
 
@@ -1100,11 +1156,11 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 	<?php
 			} // endwhile
 
+			if ( 'off' === $fullwidth ) {
+ 				echo '</div><!-- .et_pb_salvattore_content -->';
+ 			}
+
 			if ( 'on' === $show_pagination && ! is_search() ) {
-				echo '</div> <!-- .et_pb_posts -->';
-
-				$container_is_closed = true;
-
 				if ( function_exists( 'wp_pagenavi' ) ) {
 					wp_pagenavi();
 				} else {
@@ -1114,6 +1170,10 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 						get_template_part( 'includes/navigation', 'index' );
 					}
 				}
+
+				echo '</div> <!-- .et_pb_posts -->';
+
+				$container_is_closed = true;
 			}
 		} else {
 			if ( et_is_builder_plugin_active() ) {
@@ -1132,8 +1192,12 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 		$class = " et_pb_module et_pb_bg_layout_{$background_layout}";
 
 		$output = sprintf(
-			'<div%5$s class="%1$s%3$s%6$s"%7$s>
-				%2$s
+			'<div%5$s class="%1$s%3$s%6$s%7$s%9$s%11$s">
+				%10$s
+				%8$s
+				<div class="et_pb_ajax_pagination_container">
+					%2$s
+				</div>
 			%4$s',
 			( 'on' === $fullwidth ? 'et_pb_posts' : 'et_pb_blog_grid clearfix' ),
 			$posts,
@@ -1141,11 +1205,16 @@ class Custom_ET_Builder_Module_Blog extends ET_Builder_Module {
 			( ! $container_is_closed ? '</div> <!-- .et_pb_posts -->' : '' ),
 			( '' !== $module_id ? sprintf( ' id="%1$s"', esc_attr( $module_id ) ) : '' ),
 			( '' !== $module_class ? sprintf( ' %1$s', esc_attr( $module_class ) ) : '' ),
-			( 'on' !== $fullwidth ? ' data-columns' : '' )
+			'' !== $video_background ? ' et_pb_section_video et_pb_preload' : '',
+			$video_background,
+			'' !== $parallax_image_background ? ' et_pb_section_parallax' : '',
+			$parallax_image_background,
+			'on' === $fullwidth ? $this->get_text_orientation_classname() : ''
 		);
 
-		if ( 'on' !== $fullwidth )
+		if ( 'on' !== $fullwidth ) {
 			$output = sprintf( '<div class="et_pb_blog_grid_wrapper">%1$s</div>', $output );
+		}
 
 		// Restore $wp_filter
 		$wp_filter = $wp_filter_cache;
