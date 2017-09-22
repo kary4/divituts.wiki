@@ -1258,7 +1258,7 @@ with
  $args = array( 'posts_per_page' => (int) $posts_number, 'order' => 'ASC', 'orderby' => 'title' );
 ```
 
-###Light box effect
+### Light box effect
 If you need to open the thumbnails in lighbox window then search for this code (there are two lines of similar code):
 ```
 <a href="<?php esc_url( the_permalink() ); ?>" class="entry-featured-image-url">
