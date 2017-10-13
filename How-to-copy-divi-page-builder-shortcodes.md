@@ -6,7 +6,7 @@ Here is the process:
 3. Go to the wp admin>themes and switch for a moment to another theme, better to the default wordpress theme.
 4. Go back to the page where you created divi modules and you'll see all the divi shortcodes in the default text editor. 
 
-Now you can copy the shortcodes and use theme as shortcodes. If you use Divi page builder plugin, don't forget to deactivate the plugin. 
+Now you can copy the shortcodes and use them as shortcodes. If you use Divi page builder plugin, don't forget to deactivate the plugin. 
 Check a video tutorial below
 http://youtu.be/tIXxdYeyTHo?hd=1
 
