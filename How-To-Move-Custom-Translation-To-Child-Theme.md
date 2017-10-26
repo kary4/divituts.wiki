@@ -8,3 +8,6 @@ load_child_theme_textdomain( 'et_builder', get_stylesheet_directory() . '/includ
 }
 add_action( 'after_setup_theme', 'et_child_theme_setup', 0 );
 ```
+
+tutorial:
+https://www.themeum.com/how-to-translate-a-wordpress-theme-with-poedit/
