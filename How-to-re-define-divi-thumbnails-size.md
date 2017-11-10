@@ -26,6 +26,8 @@ function custom_et_pb_portfolio_image_height () {return 100;} //define your own 
 
 add_filter('et_pb_portfolio_image_width', 'custom_et_pb_portfolio_image_width');
 add_filter('et_pb_portfolio_image_height', 'custom_et_pb_portfolio_image_height');
+
+add_image_size( 'custom-portfolio-size', 765, 573, true );
 ```
 
 to change the default image size for Divi gallery module:
