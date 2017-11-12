@@ -33,3 +33,6 @@
 ```
 2. Add the following line to the After element field under the Image Module Settings:
 `background: url(http://elegantthemes1and1.com/wp-content/uploads/2013/06/hoodie_2_back.jpg);`
+
+3. Test page:
+http://elegantthemes1and1.com/210943-2/
