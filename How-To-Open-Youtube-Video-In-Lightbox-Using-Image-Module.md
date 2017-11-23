@@ -23,3 +23,5 @@ jQuery(document).ready(function() {
 
 </script>
 ```
+Video tutorial:
+http://youtu.be/Ax0JBWz_7qc?hd=1
