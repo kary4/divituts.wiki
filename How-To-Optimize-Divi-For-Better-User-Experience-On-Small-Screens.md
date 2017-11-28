@@ -6,8 +6,8 @@ In case you just need some small changes, for example you just need to reduce th
 
 ![mobile_icon](https://i.imgur.com/Q2Jm0vL.jpg)
 
-You'll see three tabs then: Desktop/Tablet/Mobile:
+**You'll see three tabs then: Desktop/Tablet/Mobile:**
 
 ![responsive_tabs](https://i.imgur.com/KK3sQOB.jpg)
 
-Now you can define different values for different devices to get more optimized result.
+**Now you can define different values for different devices to get more optimized result.**
