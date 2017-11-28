@@ -4,13 +4,13 @@ https://github.com/kary4/divituts/wiki/How-to-create-different-layout-for-small-
 
 In case you just need some small changes, for example you just need to reduce the text size or title size on small screens you can look for the divi responsive options. To activate the responsive options you just need to click the mobile icon under the options:
 
-![mobile icon](https://imgur.com/a/pau6Z)
+![mobile_icon](https://imgur.com/a/pau6Z)
 
 https://imgur.com/a/pau6Z
 
 You'll see three tabs then: Desktop/Tablet/Mobile:
 
-![responsive tabs](https://imgur.com/a/VLnXJ)
+![responsive_tabs](https://imgur.com/a/VLnXJ)
 
 https://imgur.com/a/VLnXJ
 
