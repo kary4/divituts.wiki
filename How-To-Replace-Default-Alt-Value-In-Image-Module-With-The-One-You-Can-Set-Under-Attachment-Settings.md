@@ -12,25 +12,23 @@ with:
 ```
 class Custom_ET_Builder_Module_Image extends ET_Builder_Module
 ```
-6. Also search for this code:
+6. Also, right after this line:
 ```
-$output = sprintf(
-			'<span class="et_pb_image_wrap"><img src="%1$s" alt="%2$s"%3$s />%4$s</span>',
-			esc_url( $src ),
-			esc_attr( $alt ),
-			( '' !== $title_text ? sprintf( ' title="%1$s"', esc_attr( $title_text ) ) : '' ),
-			'on' === $is_overlay_applied ? $overlay_output : ''
-		);
+$parallax_image_background = $this->get_parallax_image_background();
 ```
-and replace with:
+add this one:
 ```
-$output = sprintf(
-			'<span class="et_pb_image_wrap"><img src="%1$s" alt="%2$s"%3$s />%4$s</span>',
-			esc_url( $src ),
-			get_post_meta( $attachment->ID, '_wp_attachment_image_alt', true ),
-			( '' !== $title_text ? sprintf( ' title="%1$s"', esc_attr( $title_text ) ) : '' ),
-			'on' === $is_overlay_applied ? $overlay_output : ''
-		);
+global $wpdb;
+$attachment = $wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE guid='%s';", $src )); 
+$alt_pw = get_post_meta( $attachment[0], '_wp_attachment_image_alt', true );
+```
+6.2. And replace this code line:
+```
+esc_attr( $alt ),
+```
+with:
+```
+esc_url( $alt_pw ),
 ```
 7. Next open up functions.php file in your child theme folder and add the following code at the very bottom:
 ```
