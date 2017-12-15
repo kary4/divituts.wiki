@@ -42,7 +42,7 @@ add_action( 'et_builder_ready', 'fullwidthportfolio' )
 ```
 
 
-Some more customization:
+###Some more customization:
 If you want to modify the main query and display the projects by alphabetical order then search for this line
 ```
 $query_args['posts_per_page'] = $args['posts_number'];
