@@ -18,17 +18,17 @@ class Custom_ET_Builder_Module_Fullwidth_Portfolio extends ET_Builder_Module_Typ
 6. Now, if you want to add custom info to the overlay box then search for this code:
 ```
 printf( '<span class="et_overlay%1$s"%2$s></span>',
-										( '' !== $hover_icon ? ' et_pb_inline_icon' : '' ),
-										$data_icon
-									);
+   ( '' !== $hover_icon ? ' et_pb_inline_icon' : '' ),
+      $data_icon
+   );
 ```
 and replace it with:
 ```
 	printf( '<span class="et_overlay%1$s"%2$s>%3$s</span>',
-										( '' !== $hover_icon ? ' et_pb_inline_icon' : '' ),
-										$data_icon,
-										the_excerpt()
-									);
+	( '' !== $hover_icon ? ' et_pb_inline_icon' : '' ),
+	   $data_icon,
+	   the_excerpt()
+	   );
 ```
 7. Next open up functions.php file in your child theme folder and add the following code at the very bottom:
 ```
