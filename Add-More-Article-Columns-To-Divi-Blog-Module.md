@@ -9,7 +9,7 @@ jQuery('.et_pb_blog_grid').each(function(){
 
   let thisArticle = jQuery(this).find('article');
   
-  jQuery(thisArticle).appendTo(this);
+    jQuery(thisArticle).prependTo(this);
 
 });
 
@@ -26,6 +26,9 @@ jQuery('.et_pb_blog_grid').each(function(){
     width: 23%;
     float: left;
     margin-right: 2%;
+}
+.blog-sidebar .et_pb_post:nth-child(4n+1) {
+    clear: left;
 }
 }
 ```
