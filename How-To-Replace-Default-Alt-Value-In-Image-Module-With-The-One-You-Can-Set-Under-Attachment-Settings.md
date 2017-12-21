@@ -28,7 +28,7 @@ esc_attr( $alt ),
 ```
 with:
 ```
-esc_url( $alt_pw ),
+esc_attr( $alt_pw ),
 ```
 7. Next open up functions.php file in your child theme folder and add the following code at the very bottom:
 ```
