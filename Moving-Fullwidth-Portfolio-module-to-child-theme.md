@@ -71,3 +71,6 @@ with
 ```
  <a href="<?php echo ($thumb_src); ?>" class="et_pb_lightbox_image">
 ```
+
+To display all the project categories:
+https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=801121&p=4402621#p4402621
