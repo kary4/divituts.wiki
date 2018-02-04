@@ -4,3 +4,34 @@ https://www.elegantthemes.com/downloads/Divi-po-files.zip
 https://www.elegantthemes.com/downloads/Extra-po-files.zip
 https://www.elegantthemes.com/downloads/divi-builder-po-files.zip
 
+
+To translate a comment form or other strings manually:
+```
+add_filter( 'gettext', 'theme_change_comment_field_names', 20, 3 );
+/**
+ * Change comment form default field names.
+ *
+ * @link http://codex.wordpress.org/Plugin_API/Filter_Reference/gettext
+ */
+function theme_change_comment_field_names( $translated_text, $text, $domain ) {
+
+    if ( is_singular() ) {
+
+        switch ( $translated_text ) {
+
+            case 'Submit a Comment' :
+
+                $translated_text = __( 'Translated Submit a Comment', 'theme_text_domain' );
+                break;
+
+            case 'Email' :
+
+                $translated_text = __( 'Email Address', 'theme_text_domain' );
+                break;
+        }
+
+    }
+
+    return $translated_text;
+}
+```
