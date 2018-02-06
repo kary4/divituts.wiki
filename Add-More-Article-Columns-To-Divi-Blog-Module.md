@@ -33,13 +33,16 @@ jQuery('.et_pb_blog_grid').each(function(){
 }
 ```
 
-Another solution:
+Another solution (for 5 columns):
 ```
-@media only screen and ( min-width: 981px ) {
-.et_pb_column .et_pb_blog_grid[data-columns]::before { content: '4 .column.size-1of4' !important;
+#page-container .et_pb_salvattore_content[data-columns]::before {
+	content: '5 .column.size-1of5' !important;
 }
-.et_pb_column .column.size-1of4 {
-width:24% !important;
-margin-right:1%;
-}}
+
+/* These are the classes that are going to be applied: */
+#page-container  .column { float: left !important; }
+.size-1of5 { 
+   width: 18% !important; 
+   margin-left: 1% !important;
+}
 ```
