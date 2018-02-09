@@ -46,3 +46,5 @@ Another solution (for 5 columns):
    margin-left: 1% !important;
 }
 ```
+Tickets with solutions:
+https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=813598
