@@ -11,19 +11,26 @@ jQuery( document ).ready(function() {
 
 jQuery('.et_pb_slide').each(function () {
 
-  var getURL = jQuery(this).find('.et_pb_more_button ');
+  var getURL = jQuery(this).find('.et_pb_more_button').attr('href');
   var theURL = '<a href=' + getURL + '></a>';
   var getSlideImage = jQuery(this).find('.et_pb_slide_image img');
   jQuery(getSlideImage).wrap(theURL);
 
 });
 
-
 }); 
 
 </script>
 
 ```
+Then add the following code to the Custom CSS field under wp admin>theme options>general settings:
+[quote]
+.et_pb_slide:first-child .et_pb_slide_image img {
+    opacity: 1;
+}
+[/quote]
+Let me know the result.  
+
 
 If you use background image instead of slide image then you can check a solution here:
 https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=622635&p=3432635#p3432635
