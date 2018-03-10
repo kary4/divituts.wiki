@@ -1,3 +1,6 @@
+Before you start translating Extra you need to download the The en_US.pot translation file manually from here:
+https://www.elegantthemes.com/downloads/Extra-po-files.zip  and locate it under the Extra/lang folder.
+
 To translate Extra theme correctly:
 
 1. Download and install the poedit software: https://poedit.net/download
