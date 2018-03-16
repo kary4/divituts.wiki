@@ -20,16 +20,17 @@ To translate Extra theme correctly:
 * Move those two files (MO and PO) into this new created folder
 * Add this code in your child themes's functions.php file:
 
-
 ```
 function c_lang_function() {
 load_child_theme_textdomain( 'extra', get_stylesheet_directory() . '/lang' );
 }
 add_action( 'after_setup_theme', 'c_lang_function' );
 ```
+
+7. You can now alter the translated strings directly within your WordPress installation using Loco Translate plugin (https://wordpress.org/plugins/loco-translate/).
+
 This is a quick video on how to translate: 
 http://screencast-o-matic.com/watch/cDfYXV15Jb 
-
 
 Anyway, there is alternative method to translate Extra words using a script. You can check the following ticket in ET Support forum to understand how that works:
 https://www.elegantthemes.com/forum/viewtopic.php?f=191&t=644582
