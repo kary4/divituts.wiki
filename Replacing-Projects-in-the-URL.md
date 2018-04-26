@@ -87,4 +87,4 @@ In the code above modify this line
 ```
 'slug'  => 'project',
 ```
-
+The code also works with Breadcrum NavXT. Just be sure to rename all `$labels` to your new category.
