@@ -35,3 +35,14 @@ jQuery('.et_pb_section_video_bg video').get(0).addEventListener("timeupdate", fu
 
 </script>
 ```
+
+
+	
+To enable autoplay in the chrome browser, you need to mute the video. Please add the following code to Dashboard > Divi > Theme options> Integration > Add code to the < head > of your blog option:
+```
+<script type="text/javascript">
+jQuery(document).ready(function(){
+jQuery(".et_pb_section_video_bg video").prop('muted', true); 
+});
+</script>
+```
