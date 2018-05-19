@@ -1,9 +1,15 @@
+Apply an additional css class to the video module so we can catch it separately to not affect to all the other videos. For example add: [b]video-autoplay[/b] class.
+If you don't quite understand what that mean please refer to the following small tutorial:
+https://github.com/kary4/divituts/wiki/How-to-add-additional-CSS-classes-to-divi-modules  
+
+Next,  Please add the following script to the [b]wp-admin>divi>theme options>Integration>Add code to the < head > of your blog [/b]option:
+
 ```
-<script id="video-autoplay">
+<script>
 
 jQuery( document ).ready(function() {
 setTimeout(function(){
-	jQuery('.PS-VM-Autoplay a.et_pb_video_play').trigger('click');
+	jQuery('.video-autoplay a.et_pb_video_play').trigger('click');
 },1000);
 
 }); 
