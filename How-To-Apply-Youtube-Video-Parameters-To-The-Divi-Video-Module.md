@@ -2,27 +2,16 @@
 
 ```
 <script>
-
-jQuery( document ).ready(function() {
-
-<script type="text/javascript">
-(function($) {
-
-$(window).load(function() {
-$('.fluid-width-video-wrapper').each(function() {
-var $iframe = $(this).find('iframe'),
-$src = $iframe.attr('src'),
-$autoplay = $src + '&amp;autoplay=1';
-
-$iframe.attr('src', $autoplay);
-});	
-});
-
-})(jQuery);
-</script>
-
-}); 
-
+( function( $ ) {
+    $( document ).ready( function() {
+        $( '.fluid-width-video-wrapper' ).each( function() {
+            var $iframe = $( this ).find( 'iframe' ),
+                $src = $iframe.attr( 'src' ),
+                $autoplay = $src + '&amp;autoplay=1';
+            $iframe.attr( 'src', $autoplay );
+        } );
+    } );
+} )( jQuery );
 </script>
 ```
 In the code above the parameter value is `&amp;autoplay=1`. You can add more parameters to the string. Check all the available options here:
