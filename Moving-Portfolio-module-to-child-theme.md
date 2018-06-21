@@ -1,6 +1,7 @@
 If you want to add some custom features to your portfolio module and you don't want to lose the changes when you update/reinstall then you need to use child theme. 
 Firstly you need to redefine the portfolio module in child theme and then you can add any changes to the portfolio module. Here is the steps you need to follow to move Portfolio module to child theme
-##New way:
+
+## New way:
 https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=844810
 
 ## Old Way
