@@ -3,7 +3,7 @@ Firstly you need to redefine the portfolio module in child theme and then you ca
 ##New way:
 https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=844810
 
-##Old Way
+## Old Way
 1. Create a new folder inside your child theme, called custom-modules.
 2. In custom-modules, please create a new file called cfwpm.php and paste this code inside:
 
