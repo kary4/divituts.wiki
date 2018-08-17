@@ -7,7 +7,7 @@ To translate Extra theme correctly:
 
 2. Navigate with FTP to **wp-content\themes\Extra\lang** And download the en_US.pot file to your desktop.
 
-3. Open the en_US.pot file with the poedit software, and click the [b]**Create new translati[/b]on** button below (https://www.elegantthemes.com/forum/download/file.php?id=289582).
+3. Open the en_US.pot file with the poedit software, and click the **Create new translation** button below (https://www.elegantthemes.com/forum/download/file.php?id=289582).
 
 4. Select the new language e.g. "Hungarian" and start translating the strings (https://www.elegantthemes.com/forum/download/file.php?id=289580)
 (You do not have to translate all the strings. You can search for a specific string by pressing ctrl+F or cmd+F). 
