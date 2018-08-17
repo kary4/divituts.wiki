@@ -1,13 +1,13 @@
-Before you start translating Extra you need to download the The en_US.pot translation file manually from here:
+Before you start translating Extra you need to download the en_US.pot translation file manually from here:
 https://www.elegantthemes.com/downloads/Extra-po-files.zip  and locate it under the Extra/lang folder.
 
 To translate Extra theme correctly:
 
 1. Download and install the poedit software: https://poedit.net/download
 
-2. Navigate with FTP to [b]wp-content\themes\Extra\lang[/b] And download the en_US.pot file to your desktop.
+2. Navigate with FTP to **wp-content\themes\Extra\lang** And download the en_US.pot file to your desktop.
 
-3. Open the en_US.pot file with the poedit software, and click the [b]Create new translation[/b] button below (https://www.elegantthemes.com/forum/download/file.php?id=289582).
+3. Open the en_US.pot file with the poedit software, and click the [b]**Create new translati[/b]on** button below (https://www.elegantthemes.com/forum/download/file.php?id=289582).
 
 4. Select the new language e.g. "Hungarian" and start translating the strings (https://www.elegantthemes.com/forum/download/file.php?id=289580)
 (You do not have to translate all the strings. You can search for a specific string by pressing ctrl+F or cmd+F). 
@@ -27,10 +27,10 @@ load_child_theme_textdomain( 'extra', get_stylesheet_directory() . '/lang' );
 add_action( 'after_setup_theme', 'c_lang_function' );
 ```
 
-7. You can now alter the translated strings directly within your WordPress installation using Loco Translate plugin (https://wordpress.org/plugins/loco-translate/).
+7. You can now alter the translated strings directly within your WordPress installation using the Loco Translate plugin (https://wordpress.org/plugins/loco-translate/).
 
 This is a quick video on how to translate: 
 http://screencast-o-matic.com/watch/cDfYXV15Jb 
 
-Anyway, there is alternative method to translate Extra words using a script. You can check the following ticket in ET Support forum to understand how that works:
+Anyway, there is an alternative method to translate Extra words using a script. You can check the following ticket in ET Support forum to understand how that works:
 https://www.elegantthemes.com/forum/viewtopic.php?f=191&t=644582
