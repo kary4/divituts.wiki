@@ -1,0 +1,1 @@
+https://github.com/elegantthemes/bloom/issues/735
