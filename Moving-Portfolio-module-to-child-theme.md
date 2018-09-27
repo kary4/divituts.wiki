@@ -27,7 +27,20 @@ function custom_portfolio_setup() {
 add_action( 'et_builder_ready', 'fullwidthportfolio' )
 ```
 
-Now you can modify the code in the cfwpm.php file the way you like. For ex. if you want to add excerpts when you hover over the portfolio items then replace this code
+Now you can customize the portfolio module the way you need. 
+
+If you want to open the images using lighbox effect then replace this line
+
+ ```
+<a href="<?php esc_url( the_permalink() ); ?>">
+```
+with
+
+```
+ <a href="<?php echo ($thumb_src); ?>" class="et_pb_lightbox_image">
+```
+
+If you want to add excerpts when you hover over the portfolio items then replace this code
 
 ```
 printf( '<span class="et_overlay%1$s"%2$s></span>',
