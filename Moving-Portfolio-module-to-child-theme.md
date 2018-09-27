@@ -25,7 +25,7 @@ function custom_portfolio_setup() {
 	add_shortcode( 'et_pb_portfolio', array( $custom-portfolio, '_shortcode_callback' ) );
 }
 add_action( 'et_builder_ready', 'fullwidthportfolio' )
-
+```
 
 Now you can modify the code in the cfwpm.php file the way you like. For ex. if you want to add excerpts when you hover over the portfolio items then replace this code
 
