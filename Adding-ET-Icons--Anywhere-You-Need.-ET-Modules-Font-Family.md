@@ -11,6 +11,6 @@ To add it anywhere you need to follow these steps:
 2. Then encode it using this service:
 http://www.mauvecloud.net/charsets/CharCodeFinder.html
 
-![Character Code Finder](https://i.imgur.com/ZHDKG7p.png)
+![Character Code Finder](https://i.imgur.com/zOYAWz8.png)
 
 3. Add it to the text where you need. Note: it's should be `font-family: etmodules;` enabled for the particular symbol.
