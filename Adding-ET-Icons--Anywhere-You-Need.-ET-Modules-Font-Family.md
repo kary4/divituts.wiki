@@ -14,3 +14,6 @@ http://www.mauvecloud.net/charsets/CharCodeFinder.html
 ![Character Code Finder](https://i.imgur.com/zOYAWz8.png)
 
 3. Add it to the text where you need. Note: it's should be `font-family: etmodules;` enabled for the particular symbol.
+
+Here is a video tutorial:
+http://youtu.be/EYl9DZjQspI?hd=1
