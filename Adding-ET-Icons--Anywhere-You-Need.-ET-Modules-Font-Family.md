@@ -9,6 +9,7 @@ To add it anywhere you need to follow these steps:
 
 2. Then encode it using this service:
 http://www.mauvecloud.net/charsets/CharCodeFinder.html
-https://imgur.com/a/fjkzEwY
+
+![](https://imgur.com/a/fjkzEwY)
 
 3. Add it to the text where you need. Note: it's should be `font-family: etmodules;` enabled for the particular symbol.
