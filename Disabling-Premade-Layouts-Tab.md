@@ -1,8 +1,8 @@
 Please add the following code to the `functions.php` file in your child theme folder:
 ```
-add_action('admin_head', 'my_custom_fonts');
+add_action('admin_head', 'disable_premade');
 
-function my_custom_fonts() {
+function disable_premade() {
   echo '<style>
    li.et-fb-settings-options_tab_modules_all.et-fb-settings-tabs-nav-item:first-child {
     display: none !important;
