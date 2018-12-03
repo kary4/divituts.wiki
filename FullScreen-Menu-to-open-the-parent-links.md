@@ -1,4 +1,4 @@
-They can try to apply this solution https://techjourney.net/top-parent-level-not-clickable-not-link-to-page-on-divi-mobile-menu-with-collapse-nested-items/
+Try to apply this solution https://techjourney.net/top-parent-level-not-clickable-not-link-to-page-on-divi-mobile-menu-with-collapse-nested-items/
 and replace the script with the following one instead:
 ```
 <script>
