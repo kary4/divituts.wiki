@@ -2,20 +2,21 @@ Try to apply this solution https://techjourney.net/top-parent-level-not-clickabl
 and replace the script with the following one instead:
 ```
 <script>
-(function($){    
-      $('body.et_header_style_fullscreen .et_mobile_menu').on( 'click', 'a', function(event) {
-        // if we're clicking on the arrow - don't do anything
-        if ( event.target.nodeName.toLowerCase() === 'span' ) {
-            return;
-        }
-            
-        // if we're clicking on the link and it contains the arrow - open the link URL 
+(function($){	
+  $('body.et_header_style_slide .et_mobile_menu').on( 'click', 'a', function(event) {
+// if we're clicking on the arrow - don't do anything
+if ( event.target.nodeName.toLowerCase() === 'span' ) {
+return;
+}
+
+// if we're clicking on the link and it contains the arrow - open the link URL 
         if ( $(this).find('span.et_mobile_menu_arrow') ) {
-            window.location.replace( $(this).attr('href') );
-            
-            return false;
+window.location.replace( $(this).attr('href') );
+
+return false;
         }
     });     
 })(jQuery);
+
 </script>
 ```
