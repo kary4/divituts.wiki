@@ -1,6 +1,3 @@
-First method:
-https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=547297&p=4846194#p4846194
-
 Another method:
 To change 'projects' name that appears by default on project category pages (in the URL) you can add the following code to the functions.php file in your child theme folder.
 ```
@@ -92,3 +89,6 @@ In the code above modify this line
 'slug'  => 'project',
 ```
 The code also works with Breadcrum NavXT. Just be sure to rename all `$labels` to your new category.
+
+Another method:
+https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=547297&p=4846194#p4846194
