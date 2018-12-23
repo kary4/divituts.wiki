@@ -18,3 +18,7 @@ https://www.elegantthemes.com/forum/download/file.php?id=342177
 
 4. Useful links:
 https://churchthemes.com/2016/07/15/page-didnt-load-google-maps-correctly/
+
+===================================================
+Also, make sure Geocoding service is enabled:
+https://www.wpgmaps.com/documentation/how-to-generate-a-google-maps-geocoding-api-key/
