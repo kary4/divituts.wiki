@@ -72,5 +72,48 @@ with
  <a href="<?php echo ($thumb_src); ?>" class="et_pb_lightbox_image">
 ```
 
+Next, add this js to the Integration tab:
+```
+<script>
+jQuery( document ).ready(function() {	
+	jQuery( '.et_pb_filterable_portfolio' ).each(function () {
+	jQuery(this).on('click', '.et_pb_portfolio_filter a', function(e) {
+		e.preventDefault();
+		setTimeout(function(){
+			window.et_pb_image_lightbox_init(jQuery( '.et_pb_lightbox_image'));
+		},100);
+	});
+});
+}); 
+</script> 
+
+<script>
+jQuery( document ).ready(function() {
+	setTimeout(function(){
+		window.et_pb_image_lightbox_init = function( $et_lightbox_image ) {
+					$et_lightbox_image.magnificPopup( {
+						type: 'image',
+						removalDelay: 500,
+						mainClass: 'mfp-fade',
+						zoom: {
+							enabled: ! et_pb_custom.is_builder_plugin_used,
+							duration: 500,
+							opener: function(element) {
+								return element.find('img');
+							}
+						},
+						autoFocusLast: false,
+						gallery: {
+                            enabled: true,
+                            navigateByImgClick: true
+                        },
+					} );
+}
+		window.et_pb_image_lightbox_init(jQuery( '.et_pb_lightbox_image'));
+	},100);
+}); 
+</script> 
+```
+
 To display all the project categories:
 https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=801121&p=4402621#p4402621
