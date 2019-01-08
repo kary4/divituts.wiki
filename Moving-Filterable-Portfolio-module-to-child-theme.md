@@ -49,6 +49,21 @@ and replace it with
 if ( '' !== $thumb ) : ?>
 <a href="<?php echo ($thumb); ?>" class="et_pb_lightbox_image">
 ```
+Now add this code to the Integration tag:
+```
+<script>
+jQuery( document ).ready(function() {	
+	jQuery( '.et_pb_filterable_portfolio' ).each(function () {
+	jQuery(this).on('click', '.et_pb_portfolio_filter a', function(e) {
+		e.preventDefault();
+		setTimeout(function(){
+			window.et_pb_image_lightbox_init(jQuery( '.et_pb_lightbox_image'));
+		},100);
+	});
+})
+}); 
+</script> 
+```
 
 ## How to add excerpt to the filterable portfolio items
 
