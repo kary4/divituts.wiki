@@ -7,7 +7,7 @@ https://github.com/kary4/divituts/wiki/divi-child-theme
 2. In the child theme folder create a new folder, for example `includes` folder.
 3. Now copy the `divi/includes/builder/module/blog.php` file into the `child-theme/includes/` folder.
 4. Rename the file to something else, for example: `custom-blog.php`.
-5. Open up the custom-fullwidthPortfolio.php file and replace this code (the first line):
+5. Open up the custom-blog.php file and replace this code (the first line):
 ```
 class ET_Builder_Module_Blog extends ET_Builder_Module_Type_PostBased 
 ```
