@@ -22,8 +22,8 @@ class custom_ET_Builder_Module_Contact_Form extends ET_Builder_Module_Type_PostB
 #Load custom Contact Form Module
 ================================================*/
 function divi_child_theme_setup() {
-	get_template_part( '/includes' );
-	$cfm = new WPC_ET_Builder_Module_ContactForm();
+	get_template_part( '/includes/custom-ContactForm' );
+	$cfm = new custom_ET_Builder_Module_Contact_Form();
 	remove_shortcode( 'et_pb_contact_form' );
 	add_shortcode( 'et_pb_contact_form', array( $cfm, '_shortcode_callback' ) );
 }
