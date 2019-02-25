@@ -17,7 +17,9 @@ with:
 class custom_ET_Builder_Module_Contact_Form extends ET_Builder_Module_Type_PostBased 
 ```
 Also, remove the following line at the very bottom:
+
 `new ET_Builder_Module_Contact_Form;`
+
 6. Next step, add the following code to the function.sphp file in your child theme folder:
 ```
 /*================================================
