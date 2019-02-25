@@ -31,7 +31,8 @@ add_action( 'et_builder_ready', 'divi_child_theme_setup' );
 ```
 
 Now, if you want to modify the default subject field of the Contact Form search for the following code in the ContactForm.php in your child theme folder:
-```wp_mail( apply_filters( 'et_contact_page_email_to', $et_email_to ),
+```
+wp_mail( apply_filters( 'et_contact_page_email_to', $et_email_to ),
 				et_get_safe_localization( sprintf(
 					__( 'New Message From %1$s%2$s', 'et_builder' ),
 					sanitize_text_field( html_entity_decode( $et_site_name, ENT_QUOTES, 'UTF-8' ) ),
