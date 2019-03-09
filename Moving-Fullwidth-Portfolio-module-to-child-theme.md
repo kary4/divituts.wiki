@@ -42,8 +42,21 @@ add_action( 'et_builder_ready', 'fullwidthportfolio' )
 ```
 
 
-### Some more customization:
-If you want to modify the main query and display the projects by alphabetical order then search for this line
+### Some more customizations:
+
+## How to add an excerpt to the filterable portfolio items
+
+In the custom-fullwidthPortfolio.php file right before 
+```
+</div><!-- .et_pb_portfolio_item -->
+```
+add
+```
+<?php the_excerpt(); ?>
+```
+
+
+## If you want to modify the main query and display the projects by alphabetical order then search for this line
 ```
 $query_args['posts_per_page'] = $args['posts_number'];
 ```
@@ -54,7 +67,7 @@ $query_args['orderby'] = 'title';
 $query_args['order'] = 'ASC';
 ```
 
-If you want to modify the default thumbnail size then modify this code
+## If you want to modify the default thumbnail size then modify this code
 ```
 $width = 320;
 ```
