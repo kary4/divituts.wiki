@@ -16,6 +16,8 @@ with:
 ```
 class custom_ET_Builder_Module_Contact_Form extends ET_Builder_Module_Type_PostBased 
 ```
+
+Next, find this line: `$this->vb_support      = ‘on’;` and replace it with `$this->vb_support      = ‘off’;`.
 Also, remove the following line at the very bottom:
 
 `new ET_Builder_Module_Contact_Form;`
