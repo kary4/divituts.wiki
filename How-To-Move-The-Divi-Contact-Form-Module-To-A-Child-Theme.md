@@ -1,6 +1,6 @@
 If you want to add some custom features to your Contact Form module and you don't want to lose the changes when you update/reinstall then you need to use a child theme. 
 
-Firstly, you need to redefine the Contact Form module in the child theme and then you can add any changes to the Contact Form module. Here are the steps you need to follow to move Contact Form module to a child theme.
+Firstly, you need to redefine the Contact Form module in the child theme and then you can add any changes to the Contact Form module. Here are the steps you need to follow to move the Contact Form module to a child theme.
 
 1. Create a child theme or simply download it from here:
 https://github.com/kary4/divituts/wiki/divi-child-theme 
@@ -18,6 +18,7 @@ class custom_ET_Builder_Module_Contact_Form extends ET_Builder_Module_Type_PostB
 ```
 
 Next, find this line: `$this->vb_support      = 'on';` and replace it with `$this->vb_support      = 'off';`.
+
 Also, remove the following line at the very bottom:
 
 `new ET_Builder_Module_Contact_Form;`
