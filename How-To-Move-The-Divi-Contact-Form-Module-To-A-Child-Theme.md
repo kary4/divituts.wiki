@@ -23,7 +23,7 @@ Also, remove the following line at the very bottom:
 
 `new ET_Builder_Module_Contact_Form;`
 
-6. Next step, add the following code to the function.sphp file in your child theme folder:
+6. Next step, add the following code to the functions.php file in your child theme folder:
 ```
 /*================================================
 #Load custom Contact Form Module
