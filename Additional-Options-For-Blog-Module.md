@@ -43,6 +43,7 @@ add the following lines:
 		'option_4' => esc_html__( 'Order Posts by title in ASC order', 'et_builder' ),
 		'option_5' => esc_html__( 'Order Posts Random', 'et_builder' ),
 	),
+),
 ```
 Next right after these lines:
 ```
@@ -93,6 +94,10 @@ if ($post_order != 'option_5') {
 	);
 }
 ```
+
+Then remove this line from the very bottom:
+`new ET_Builder_Module_Blog;`
+
 At this point in Backend builder you will have a new option, to sort the blog post in the Blog Post Module:
 ![new option](https://camo.githubusercontent.com/afc038bb7cb21c211342768dea51563a8d53b58e/68747470733a2f2f7777772e64726f70626f782e636f6d2f732f716d6277396d6d33697a68696b61342f53637265656e73686f74253230323031372d30382d313425323031382e33332e34392e706e673f7261773d31)
 
