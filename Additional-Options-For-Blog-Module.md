@@ -95,8 +95,8 @@ if ($post_order != 'option_5') {
 }
 ```
 
-Then remove this line from the very bottom:
-`new ET_Builder_Module_Blog;`
+Then remove this line from the very bottom: `new ET_Builder_Module_Blog;` and replace this line:
+`$this->vb_support = 'on';` with `$this->vb_support = 'off';`
 
 Finally, add this code to the functions.php file in your child theme folder:
 ```
