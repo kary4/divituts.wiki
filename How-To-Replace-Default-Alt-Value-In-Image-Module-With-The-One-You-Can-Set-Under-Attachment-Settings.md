@@ -12,7 +12,8 @@ with:
 ```
 class Custom_ET_Builder_Module_Image extends ET_Builder_Module
 ```
-Next, remove this line at the very bottom: `new ET_Builder_Module_Image;`
+Next, remove this line at the very bottom: `new ET_Builder_Module_Image;`.
+
 6. Also, right after this line:
 ```
 $parallax_image_background = $this->get_parallax_image_background();
