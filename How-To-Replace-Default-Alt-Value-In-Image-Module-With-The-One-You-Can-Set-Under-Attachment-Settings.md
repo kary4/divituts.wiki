@@ -36,9 +36,9 @@ esc_attr( $alt_pw ),
 ```
 function custom_image_setup() {
 	get_template_part( 'includes/custom-image' );
-	$custom-image = new Custom_ET_Builder_Module_Image();
+	$custom_image = new Custom_ET_Builder_Module_Image();
 	remove_shortcode( 'et_pb_image' );
-	add_shortcode( 'et_pb_image', array( $custom-image, '_shortcode_callback' ) );
+	add_shortcode( 'et_pb_image', array( $custom_image, '_shortcode_callback' ) );
 }
 add_action( 'et_builder_ready', 'custom_image_setup' )
 ```
