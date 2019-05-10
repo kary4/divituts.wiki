@@ -7,7 +7,7 @@ https://imgur.com/TEA3nam
 ​
 As you can see the aspect ratio of the module is efferent than the background image aspect ratio. The width of two items are the same but the height is different, so the image needs to be re-scaled proportionally to keep the aspect ratio of the image. Everything that is outside of the module gets hidden. That's the basic idea. The default behavior of the background image module can be changed. You can choose to locate the background image on the top left, or on the bottom right. Here are all the available options under the background image settings:
 
-​
+​https://imgur.com/wtJrneh
 
 ​
 ​
