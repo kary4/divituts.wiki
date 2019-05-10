@@ -2,7 +2,7 @@ Normally, when a background image is defined to a Divi module (like section, row
 
 Let's look at an examples to understand how it works. By default, Divi puts the background images in the center position of the modules and expands or reduces the image to cover up the module size. The aspect ratio of the background image does not change to avoid squeezing or stretching the original image. For example, here is what happens when you try to apply 100x100px background image to the text module with 100x150px size:
 
-[img]https://i.imgur.com/TEA3nam.gif[/img]
+https://imgur.com/TEA3nam
 
 ​
 As you can see the aspect ratio of the module is efferent than the background image aspect ratio. The width of two items are the same but the height is different, so the image needs to be re-scaled proportionally to keep the aspect ratio of the image. Everything that is outside of the module gets hidden. That's the basic idea. The default behavior of the background image module can be changed. You can choose to locate the background image on the top left, or on the bottom right. Here are all the available options under the background image settings:
