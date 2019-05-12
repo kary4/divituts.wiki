@@ -1,3 +1,7 @@
+How to enable video background on small screens:
+https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=896962&p=4890052#p4890052
+
+
 stop the looping at the end on the last frame
 
 ```
