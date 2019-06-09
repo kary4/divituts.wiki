@@ -16,3 +16,14 @@ setTimeout(function(){
 
 </script>
 ```
+
+
+```
+
+jQuery( document ).ready(function() {
+
+jQuery('.custom-video-autoplay video').prop('autoplay', true);
+jQuery('.custom-video-autoplay .et_pb_video_overlay').hide();
+
+});
+```
