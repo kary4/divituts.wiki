@@ -76,8 +76,6 @@ $args = array(
 
         );
 ```
-More advanced way to reorder the projects:
-https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=844810&p=4677470#p4677470
 
 
 If you want to add Excerpts to the portfolio items then right before:
