@@ -87,5 +87,3 @@ add
 <?php the_excerpt();?>
 ```
 
-
-https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=844810
