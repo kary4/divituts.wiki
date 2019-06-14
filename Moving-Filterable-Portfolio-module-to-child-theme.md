@@ -98,3 +98,4 @@ $query_args = array(
 'order' => 'ASC',
 );
 ```
+Another method: https://gist.github.com/indikatordesign/069c0b7f363977e092bb5193bdf74133
