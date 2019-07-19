@@ -24,7 +24,7 @@ function custom_portfolio_setup() {
 	remove_shortcode( 'et_pb_portfolio' );
 	add_shortcode( 'et_pb_portfolio', array( $custom-portfolio, '_shortcode_callback' ) );
 }
-add_action( 'et_builder_ready', 'fullwidthportfolio' )
+add_action( 'et_builder_ready', 'custom_portfolio_setup' )
 ```
 
 Now you can customize the portfolio module the way you need. 
