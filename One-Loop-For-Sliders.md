@@ -18,3 +18,6 @@ var oneLoop = setInterval(function(){
 
 </script>
 ```
+
+Alternative method:
+https://gist.github.com/lots0logs/b666186f25ebd7875cc7
