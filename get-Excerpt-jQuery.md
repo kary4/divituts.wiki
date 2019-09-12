@@ -14,3 +14,20 @@ function maxLength(maxLen)
 jQuery('.excerpt.entry-summary').each(function(){
     jQuery(this).text(maxLength(20));
 });
+
+
+
+
+
+
+
+```
+<script>
+jQuery( document ).ready(function() {
+jQuery('#left-area > article').each(function(){
+    jQuery(this).wrapInner('<p class="article-excerpt"></p>');
+    jQuery(this).find('.article-excerpt > *').prependTo(this);
+});
+}); 
+</script> 
+```
