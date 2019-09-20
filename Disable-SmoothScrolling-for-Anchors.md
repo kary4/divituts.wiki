@@ -8,3 +8,6 @@ window.et_pb_smooth_scroll =  function($target, $top_section, speed, easing) {
 }); 
 </script> 
 ```
+
+Disabling smooth-scrolling on custom links. Add this class to the link:
+`has_closest_smooth_scroll_disabled`
