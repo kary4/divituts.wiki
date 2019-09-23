@@ -57,13 +57,13 @@ function custom_extra_add_image_sizes() {
 			'crop'   => true,
 		),
 		'extra-image-medium'        => array(
-			'width'  => 100,
-			'height' => 600,
+			'width'  => 627,
+			'height' => 376,
 			'crop'   => true,
 		),
 		'extra-image-small'         => array(
-			'width'  => 300,
-			'height' => 300,
+			'width'  => 440,
+			'height' => 264,
 			'crop'   => true,
 		),
 		'extra-image-square-medium' => array(
