@@ -32,7 +32,7 @@ https://gist.github.com/lots0logs/b666186f25ebd7875cc7
 			var $slide = data.next_slide;
 			if ($slide.is(':last-child')) {		
 				$slider.addClass('et_slider_hovered');
-				
+				$slider.off('hover');
 			}
 		});
 	});
