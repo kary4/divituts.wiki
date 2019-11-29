@@ -21,3 +21,20 @@ var oneLoop = setInterval(function(){
 
 Alternative method:
 https://gist.github.com/lots0logs/b666186f25ebd7875cc7
+
+```
+<script>
+(function($) {
+	$(document).ready(function() {
+		var $slider = $('.et_pb_slider');
+		$slider.on('simple_slider_before_move_to', function(event, data) {
+
+			var $slide = data.next_slide;
+			if ($slide.is(':last-child')) {		
+				$slider.addClass('et_slider_hovered');
+				
+			}
+		});
+	});
+})(jQuery);
+</script>
