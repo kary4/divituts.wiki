@@ -21,6 +21,14 @@ with:
 class Custom_ET_Builder_Module_Filterable_Portfolio extends ET_Builder_Module_Type_PostBased 
 ```
 
+Also, replace this line:
+```
+$this->vb_support = 'on';
+```
+with:
+```
+$this->vb_support = 'off';
+```
 7. Next open up functions.php file in your child theme folder and add the following code at the very bottom:
 ```
 function custom_filterableportfolio_setup() {
