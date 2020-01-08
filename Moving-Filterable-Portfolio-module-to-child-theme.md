@@ -35,7 +35,7 @@ function custom_filterableportfolio_setup() {
 	get_template_part( 'includes/custom-FilterablePortfolio' );
 	$custom_portfolio = new Custom_ET_Builder_Module_Filterable_Portfolio();
 	remove_shortcode( 'et_pb_filterable_portfolio' );
-	add_shortcode( 'et_pb_filterable_portfolio', array( $custom_portfolio, '_shortcode_callback' ) );
+	add_shortcode( 'et_pb_filterable_portfolio', array( $custom_portfolio, '_render()' ) );
 }
 add_action( 'et_builder_ready', 'custom_filterableportfolio_setup' );
 ```
