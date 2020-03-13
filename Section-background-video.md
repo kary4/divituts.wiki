@@ -50,3 +50,31 @@ jQuery(".et_pb_section_video_bg video").prop('muted', true);
 });
 </script>
 ```
+
+
+Stop any videos (iframe or video):
+```
+<script>
+jQuery( document ).ready(function() {
+	/**
+ * Stop an iframe or HTML5 <video> from playing
+ * @param  {Element} element The element that contains the video
+ */
+var stopVideo = function ( element ) {
+	var iframe = element.querySelector( 'iframe');
+	var video = element.querySelector( 'video' );
+	if ( iframe ) {
+		var iframeSrc = iframe.src;
+		iframe.src = iframeSrc;
+	}
+	if ( video ) {
+		video.pause();
+	}
+};
+	
+jQuery('.et_bloom_close_button').click(function(){
+    stopVideo(document);
+});
+}); 
+</script> 
+```
