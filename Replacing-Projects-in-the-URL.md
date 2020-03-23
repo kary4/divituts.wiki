@@ -92,3 +92,21 @@ The code also works with Breadcrum NavXT. Just be sure to rename all `$labels` t
 
 Another method:
 https://www.elegantthemes.com/forum/viewtopic.php?f=187&t=547297&p=4846194#p4846194
+
+
+Replacing project category slug:
+```
+// Change Custom taxonomy Slug
+function change_project_category_slug( $args, $taxonomy ) {
+   /*Project category*/
+   if ( 'project_category' === $taxonomy ) {
+      $args['rewrite']['slug'] = 'your-own-category';
+   }
+   /*Project tag*/
+   if ( 'project_tag' === $taxonomy ) {
+      $args['rewrite']['slug'] = 'your-own-slug';
+   }
+   return $args;
+}
+add_filter( 'register_taxonomy_args', 'change_project_category_slug', 10, 2 );
+```
