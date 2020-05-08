@@ -46,3 +46,6 @@ window.et_pb_circle_counter_init($(this));
 You can adjust the line as you want:
 
 lineWidth: 15,
+
+To remove the opacity you can delete this line:
+`trackAlpha: $the_counter.data( 'alpha' ) || '1',`
