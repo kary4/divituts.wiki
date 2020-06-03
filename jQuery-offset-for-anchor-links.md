@@ -59,3 +59,5 @@ jQuery(function($) {
 });
 </script>
 ```
+
+https://gist.github.com/HoundstoothSTL/5510082
