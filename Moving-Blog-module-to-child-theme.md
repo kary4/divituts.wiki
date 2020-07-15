@@ -1267,3 +1267,29 @@ and replace it with:
 ```
 <a href="<?php echo $thumb; ?>" class="entry-featured-image-url et_pb_lightbox_image">
 ```
+
+
+
+
+
+
+To update:
+
+Here are the exact steps:
+
+More the blog.php file and overlay.php file to the child theme keeping the same folder structure.
+In the blog module, in addition to what you did also replace all of the following lines:
+  
+
+ET_Builder_Module_Helper_Overlay
+with
+
+custom_ET_Builder_Module_Helper_Overlay
+           3. In the overlay.php file in the child theme replace this line:
+
+ET_Builder_Module_Helper_Overlay
+with:
+
+custom_ET_Builder_Module_Helper_Overlay
+That's it.
+
