@@ -46,6 +46,13 @@ function divi_child_theme_setup() {
 	add_shortcode( 'et_pb_blog', array( $cbm, '_shortcode_callback' ) );
 }
 add_action( 'et_builder_ready', 'divi_child_theme_setup' );
+
+function divi_custom_contact_form_class( $classlist ) { 
+// Blog Module 'classname' overwrite. 
+$classlist['et_pb_blog'] = array( 'classname' => 'WPC_ET_Builder_Module_Blog',); 
+return $classlist; 
+} 
+
 ```
 
 Code explanation:
