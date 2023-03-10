@@ -14,3 +14,16 @@ To display random slides in a slider:
 })(jQuery);
 </script>
 ```
+
+```
+<script type="text/javascript">
+jQuery(document).ready(function(){
+  var item = document.querySelector('.et_pb_slider .et_pb_slides');
+  if(item!=null){
+    for (var i = item.children.length; i >= 0; i--) {
+      item.appendChild(item.children[Math.random() * i | 0]);
+    }
+  }
+});
+</script>
+```
