@@ -1,3 +1,4 @@
+```
 function maxLength(maxLen)
 {
    return function truncateToNearestSpace(idx, text)
@@ -11,15 +12,11 @@ function maxLength(maxLen)
            return truncated.trim();
    }
 }
+
 jQuery('.excerpt.entry-summary').each(function(){
     jQuery(this).text(maxLength(20));
 });
-
-
-
-
-
-
+```
 
 ```
 <script>
