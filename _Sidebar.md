@@ -1,1 +1,1 @@
-[Articles](https://github.com/kary4/divituts/wiki/Building-Future-Event-Web-Forms-with-Plumsail)
+[Building Future Event Web Forms with Plumsail](https://github.com/kary4/divituts/wiki/Building-Future-Event-Web-Forms-with-Plumsail)
