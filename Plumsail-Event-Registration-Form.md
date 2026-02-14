@@ -184,7 +184,7 @@ The final step is to send the generated PDF to the client.
 <br>
 
 <p align="center">
-  <img width="895" height="645" alt="image" src="https://github.com/user-attachments/assets/6568940a-3bba-421a-87f0-07e9836300f4" />
+  <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/6568940a-3bba-421a-87f0-07e9836300f4" />
 </p>
 
 <br>
