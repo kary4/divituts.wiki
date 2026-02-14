@@ -1,1 +1,1 @@
-[Building Future Event Web Forms with Plumsail](https://github.com/kary4/divituts/wiki/Building-Future-Event-Web-Forms-with-Plumsail)
+[An Event Registration and Form](https://github.com/kary4/divituts/wiki/Creating-An-Event-Registration-Form)
