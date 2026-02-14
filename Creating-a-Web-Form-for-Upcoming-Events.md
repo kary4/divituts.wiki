@@ -52,21 +52,21 @@ First, we will set up the main structure:
 5. Place an **Image control** next to it:
    * **Name**: `CountryFlag`
 
-2. Add a three-column **Data Table** for attendees:
-Place the Data Table control to a new Row.
-   * Create three columns:
+2. Add a three-column **Data Table** for attendees.
+   * Place the Data Table control in a new Grid row.
+   * Click the plus icon on the Data Table module and create two more columns as follows:
      * **First Name**: (Required: Yes)
      * **Last Name**: (Required: No)
-     * **Type**: (Type: Dropdown, Source: Static list — *Visitor*, *Speaker*)
+     * **Type**: Dropdown (Source: Static list - *Visitor*, *Speaker*)
 
 ### Row 3: Hidden Fields and Data Table
 To include the country flag in the final PDF, we need a hidden field to store the URL:
 1. Add a **Text field** before the Submit button:
    * **Name**: `CountryFlagUrl`
-   * **Style**: `display: none !important;` (Settings > Style).
+   * **Style**: `display: none !important;`.
 
 ## Step 3: Adding Custom Logic (JavaScript)
-We need a script to display the flag automatically when a country is selected. Switch to the **JS** tab in the editor and paste the following:
+We need a script to display the flag automatically when a country is selected. Switch to the **JS** tab in the editor and paste the following at the very bottom:
 
 ```javascript
 fd.rendered(() => {
@@ -88,3 +88,5 @@ fd.rendered(() => {
     // Update flag when country changes
     country.$on('change', (value) => setFlag(value));
 });
+```
+Click **Save** and use the Preview button to test the form.
