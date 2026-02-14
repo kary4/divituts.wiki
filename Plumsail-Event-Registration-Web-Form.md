@@ -116,7 +116,7 @@ The form is now ready to be submitted!
 
 <br>
 
-## Step 4: Creating a Document Generation Process
+## Step 4: Connecting to Plumsail Documents
 
 Now that your form is ready, the next step is to automatically generate a PDF report whenever someone submits the form. We will use **Plumsail Documents** to achieve this.
 
