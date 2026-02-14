@@ -19,6 +19,13 @@ _Note: The exact field titles are up to you. They don’t affect how the form wo
 2. Click **Forms** on the main navigation.
 3. In the left sidebar, go to the **Forms** tab and click the **Create form** button.
 4. You will be redirected to the **Form Designer**.
+<br>
+<br>
+
+| ![gif](https://github.com/user-attachments/assets/8d73703a-cbdc-4de9-849a-0f7566be659f) |
+|:--:|
+| *Accessing Plumsail forms* |
+<br>
 
 ## Step 2: Designing the Form Layout
 First, we will set up the main structure:
@@ -64,6 +71,18 @@ To include the country flag in the final PDF, we need a hidden field to store th
    * **Name**: `CountryFlagUrl`
    * **Style**: `display: none !important;`.
 
+<br>
+
+Here is a short GIF that illustrates the process and gives you a quick overview:
+
+<br>
+
+| ![gif](https://github.com/user-attachments/assets/e4c20672-f5fb-42db-83d2-7cc8805ec380) |
+|:--:|
+| *Form Designer overview: drag, drop, and configure elements.* |
+
+<br>
+
 ## Step 3: Adding Custom Logic (JavaScript)
 We need a script to display the flag automatically when a country is selected. Switch to the **JS** tab in the editor and paste the following at the very bottom:
 
@@ -91,18 +110,24 @@ fd.rendered(() => {
 Save the changes by clicking the **Save** button at the top left, and click the **preview** link to see what the form looks like on the Frontend.
 The form is now ready to be submitted!
 
-# Part 4: Creating a Document Generation Process
+<br>
+
+<img width="1443" height="1247" alt="image" src="https://github.com/user-attachments/assets/f09c3c59-da5f-4e50-af28-d61df46e06a1" />
+
+<br>
+
+## Step 4: Creating a Document Generation Process
 
 Now that your form is ready, the next step is to automatically generate a PDF report whenever someone submits the form. We will use **Plumsail Documents** to achieve this.
 
-## Step 1: Create a New Process
+### Create a New Process
 1. Go to your [Plumsail Main Page](https://account.plumsail.com/) and click the **Documents** button.
 2. Click the **Add process** button.
 3. Select **Start from shared template** (or Premade template).
 4. Choose the **Basic invoice** template (this is a good starting point).
 5. Enter a name for your process and click the **Create** button.
 
-## Step 2: Understanding Tokens
+### Understanding Tokens
 In Plumsail, **Tokens** are placeholders that represent your form fields. They are enclosed in double curly braces, like this: `{{Email}}`. 
 When the form is submitted, the system replaces the token with the actual data entered by the user.
 
@@ -114,7 +139,7 @@ For our form, you can use these basic tokens in your document:
 * `{{Date}}` — Event date.
 * `{{#picture CountryFlag}}` — This will display the flag image.
 
-## Step 3: Advanced Formatting and Logic
+### Advanced Formatting and Logic
 To make the report look professional, we can use advanced features to format dates and filter our attendee list.
 
 Click the **Inline Editor** to modify your document template. You can copy and paste these advanced tokens:
@@ -137,12 +162,17 @@ Total visitors: {{Speakers|count()}}
 
 > **Tip:** You can use these tokens anywhere in the document to create personalized tables or summaries.
 
-## Step 4: Final Settings and PDF Output
+### Final Settings and PDF Output
 1. Click the **Settings** tab (above the document editor).
 2. In the **Output file type** options, select **PDF**.
 3. Click **Save** to apply the changes.
 
-## Step 5: Setting Up Email Delivery
+| ![gif](https://github.com/user-attachments/assets/5b0c8d82-357d-4576-a346-85dfcf7b495d) |
+|:--:|
+| *Сreating a process in Plumsail Documents* |
+
+
+### Setting Up Email Delivery
 The final step is to send the generated PDF to the client.
 1. In the left sidebar, under your Process name, click the **Plus (+)** icon to add a **Delivery**.
 2. Select **Email** (e.g., Gmail or Outlook) and connect your account.
@@ -150,6 +180,12 @@ The final step is to send the generated PDF to the client.
    * **To:** Use the `{{Email}}` token so the sender receives the file.
    * **Subject:** Enter a subject line (you can also use tokens here, like `Report for {{EventTitle}}`).
    * **Body:** Write a friendly confirmation message for the user.
+
+<br>
+
+<img width="1283" height="925" alt="image" src="https://github.com/user-attachments/assets/6568940a-3bba-421a-87f0-07e9836300f4" />
+
+<br>
 
 ## Conclusion
 You have now successfully built an automated system! Your form collects data, applies custom logic via JavaScript, and generates a formatted PDF report that is sent automatically via email.
