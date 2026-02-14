@@ -9,7 +9,7 @@ Let’s get started!
 2. [Designing the Form Layout](#step-2-designing-the-form-layout)
 3. [Adding Custom Logic (JavaScript)](#step-3-adding-custom-logic-javascript)
 4. [Connecting to Plumsail Documents](#step-4-connecting-to-plumsail-documents)
-5. [Setting Up Delivery](#step-5-setting-up-email-delivery)
+4. [Setting Up Delivery](#step-5-setting-up-email-delivery)
 
 ---
 _Note: The exact field titles are up to you. They don’t affect how the form works, so you can use any wording you like._
