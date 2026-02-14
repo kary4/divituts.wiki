@@ -1,9 +1,9 @@
 markdown
 # Creating a Web Form for Upcoming Events
 
-In this tutorial, we will build a public web form using [Plumsail Forms](https://plumsail.com) to collect data about future events. The form will capture event details, separate attendees into **Speakers** and **Visitors**, and save the selected country to group events later in reports.
+In this article, we will build a public web form using [Plumsail Forms](https://plumsail.com) to collect data about future events. The form will capture event details, separate attendees into **Speakers** and **Visitors**, and save the selected country to group events later in reports.
 
-The form also supports different date formats, allowing users to enter and view dates in a familiar way. Let’s get started!
+Let’s get started!
 
 ## Table of Contents
 1. [Accessing Plumsail Forms](#step-1-accessing-plumsail-forms)
@@ -13,6 +13,7 @@ The form also supports different date formats, allowing users to enter and view 
 5. [Setting Up Delivery](#step-5-delivery)
 
 ---
+_Note: The exact field titles are up to you. They don’t affect how the form works, so you can use any wording you like._
 
 ## Step 1: Accessing Plumsail Forms
 1. Log in to your [Plumsail Account](https://account.plumsail.com).
@@ -28,25 +29,26 @@ First, we will set up the main structure:
 
 ### Row 1: Event Title and Email
 1. Add a new **Grid** below the header and split it into two columns (**6 + 6**).
-2. Drag a **Text field** to the left column:
+2. Drag a **Text field** to the left column and set:
    * **Name**: `Email`
    * **Type**: `E-mail`
    * **Required**: Yes
-3. Drag another **Text field** to the right column:
+3. Drag another **Text field** to the right column and and set:
    * **Name**: `EventTitle`
    * **Required**: Yes
 
 ### Row 2: Date, Country, and Flag
 1. Add another **Grid** (6 + 6) below the first row.
-2. Add a **Date field** to the left:
+2. Add a **Date field** to the left and set:
    * **Name**: `Date`
    * **Required**: Yes
-   * **Start Date**: `Today + 3 days`
+   * **Start Date**: `Today + 3d`
 3. In the right column, nest another **Grid** to split it further for the flag icon.
 4. Place a **Dropdown field** on the left:
    * **Name**: `Country`
-   * **Source**: `Excel` (You can upload a [country list CSV](https://datahub.io)).
-   * **Text Column**: `A` | **Value Column**: `B`
+   * **Source**: `Excel`. This step may require extra permissions, depending on your data source, so you can select a local Excel file with the country list. You can download a sample list from https://datahub.io/core/country-list.
+   * **Text Column**: `A`
+   * **Value Column**: `B`
 5. Place an **Image control** next to it:
    * **Name**: `CountryFlag`
 
