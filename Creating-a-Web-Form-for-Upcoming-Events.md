@@ -1,4 +1,3 @@
-markdown
 # Creating a Web Form for Upcoming Events
 
 In this article, we will build a public web form using [Plumsail Forms](https://plumsail.com) to collect data about future events. The form will capture event details, separate attendees into **Speakers** and **Visitors**, and save the selected country to group events later in reports.
