@@ -12,10 +12,12 @@ The form also supports different date formats, allowing users to enter and view 
 
 ## Step 2: Designing the Form Layout
 First, we will set up the main structure:
-Drag a Grid container to the canvas. This will be the main wrapper.
-Add a Heading control for the title.
-Add a Text control for the subheading.
-Tip: You can customize styles (fonts, colors) in the element settings on the right.
+
+1. Drag a *Grid* container to the canvas. This will be the main wrapper.
+2. Add a *Heading* control for the title.
+3. Add a *Text* control for the subheading.
+* You can customize styles (fonts, colors) in the element settings on the right sidebar
+
 Row 1: Event Title and Email
 Add a new Grid below the intro and split it into two columns (6 + 6).
 Drag a Text field to the left column:
