@@ -112,7 +112,7 @@ The form is now ready to be submitted!
 
 <br>
 
-<img width="1361" height="752" alt="image" src="https://github.com/user-attachments/assets/bfc13fdd-b53f-4b6e-8008-72ecee8f239e" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/bfc13fdd-b53f-4b6e-8008-72ecee8f239e" />
 
 <br>
 
