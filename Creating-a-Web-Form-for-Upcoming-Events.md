@@ -89,4 +89,70 @@ fd.rendered(() => {
     country.$on('change', (value) => setFlag(value));
 });
 ```
-Click **Save** and use the Preview button to test the form.
+Save the changes by clicking the **Save** button at the top left, and click the **preview** link to see what the form looks like on the Frontend.
+The form is now ready to be submitted!
+
+# Part 4: Creating a Document Generation Process
+
+Now that your form is ready, the next step is to automatically generate a PDF report whenever someone submits the form. We will use **Plumsail Documents** to achieve this.
+
+## Step 1: Create a New Process
+1. Go to your [Plumsail Main Page](https://account.plumsail.com/) and click the **Documents** button.
+2. Click the **Add process** button.
+3. Select **Start from shared template** (or Premade template).
+4. Choose the **Basic invoice** template (this is a good starting point).
+5. Enter a name for your process and click the **Create** button.
+
+## Step 2: Understanding Tokens
+In Plumsail, **Tokens** are placeholders that represent your form fields. They are enclosed in double curly braces, like this: `{{Email}}`. 
+When the form is submitted, the system replaces the token with the actual data entered by the user.
+
+### Basic Tokens
+For our form, you can use these basic tokens in your document:
+* `{{EventTitle}}` — Name of the event.
+* `{{Email}}` — Email address.
+* `{{Country}}` — Selected country code.
+* `{{Date}}` — Event date.
+* `{{#picture CountryFlag}}` — This will display the flag image.
+
+## Step 3: Advanced Formatting and Logic
+To make the report look professional, we can use advanced features to format dates and filter our attendee list.
+
+Click the **Inline Editor** to modify your document template. You can copy and paste these advanced tokens:
+
+```
+{{EventTitle}}
+{{CountryName}}, {{Country}}
+{{#picture CountryFlagUrl 56 42 Fit}}
+Date (US): {{Date|format(d, en-US)}}
+Date (DE): {{Date|format(d, de-DE)}}
+{{Visitors = DataTable|filter(@value.AttendantType == "Visitor")}}
+{{Speakers = DataTable|filter(@value.AttendantType == "Speaker")}}
+{{Email}}
+{{Visitors.FirstName}}
+Total visitors: {{Visitors|count()}}
+{{Speakers.FirstName}}
+Total visitors: {{Speakers|count()}}
+
+```
+
+> **Tip:** You can use these tokens anywhere in the document to create personalized tables or summaries.
+
+## Step 4: Final Settings and PDF Output
+1. Click the **Settings** tab (above the document editor).
+2. In the **Output file type** options, select **PDF**.
+3. Click **Save** to apply the changes.
+
+## Step 5: Setting Up Email Delivery
+The final step is to send the generated PDF to the client.
+1. In the left sidebar, under your Process name, click the **Plus (+)** icon to add a **Delivery**.
+2. Select **Email** (e.g., Gmail or Outlook) and connect your account.
+3. Once connected, configure the following:
+   * **To:** Use the `{{Email}}` token so the sender receives the file.
+   * **Subject:** Enter a subject line (you can also use tokens here, like `Report for {{EventTitle}}`).
+   * **Body:** Write a friendly confirmation message for the user.
+
+## Conclusion
+You have now successfully built an automated system! Your form collects data, applies custom logic via JavaScript, and generates a formatted PDF report that is sent automatically via email.
+
+**Happy automating!**
