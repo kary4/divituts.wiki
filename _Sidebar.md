@@ -1,1 +1,1 @@
-[An Event Registration Form](https://github.com/kary4/divituts/wiki/Creating-An-Event-Registration-Form)
+[Plumsail Event Registration Form](https://github.com/kary4/divituts/wiki/Plumsail-Event-Registration-Form)
