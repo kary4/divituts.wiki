@@ -52,17 +52,18 @@ First, we will set up the main structure:
 5. Place an **Image control** next to it:
    * **Name**: `CountryFlag`
 
+2. Add a three-column **Data Table** for attendees:
+Place the Data Table control to a new Row.
+   * Create three columns:
+     * **First Name**: (Required: Yes)
+     * **Last Name**: (Required: No)
+     * **Type**: (Type: Dropdown, Source: Static list — *Visitor*, *Speaker*)
+
 ### Row 3: Hidden Fields and Data Table
 To include the country flag in the final PDF, we need a hidden field to store the URL:
 1. Add a **Text field** before the Submit button:
    * **Name**: `CountryFlagUrl`
    * **Style**: `display: none !important;` (Settings > Style).
-
-2. Add a **Data Table** for attendees:
-   * Create three columns:
-     * **First Name**: (Required: Yes)
-     * **Last Name**: (Required: No)
-     * **Type**: (Type: Dropdown, Source: Static list — *Visitor*, *Speaker*)
 
 ## Step 3: Adding Custom Logic (JavaScript)
 We need a script to display the flag automatically when a country is selected. Switch to the **JS** tab in the editor and paste the following:
