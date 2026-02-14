@@ -9,7 +9,7 @@ Let’s get started!
 2. [Designing the Form Layout](#step-2-designing-the-form-layout)
 3. [Adding Custom Logic (JavaScript)](#step-3-adding-custom-logic-javascript)
 4. [Connecting to Plumsail Documents](#step-4-connecting-to-plumsail-documents)
-5. [Setting Up Delivery](#step-5-delivery)
+5. [Setting Up Delivery]([Setting Up Delivery](#step-5-setting-up-email-delivery))
 
 ---
 _Note: The exact field titles are up to you. They don’t affect how the form works, so you can use any wording you like._
@@ -170,7 +170,6 @@ Total visitors: {{Speakers|count()}}
 | ![gif](https://github.com/user-attachments/assets/5b0c8d82-357d-4576-a346-85dfcf7b495d) |
 |:--:|
 | *Сreating a process in Plumsail Documents* |
-
 
 ## Step 5: Setting Up Email Delivery
 The final step is to send the generated PDF to the client.
