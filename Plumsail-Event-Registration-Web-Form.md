@@ -172,7 +172,7 @@ Total visitors: {{Speakers|count()}}
 | *Сreating a process in Plumsail Documents* |
 
 
-### Setting Up Email Delivery
+## Step 5: Setting Up Email Delivery
 The final step is to send the generated PDF to the client.
 1. In the left sidebar, under your Process name, click the **Plus (+)** icon to add a **Delivery**.
 2. Select **Email** (e.g., Gmail or Outlook) and connect your account.
