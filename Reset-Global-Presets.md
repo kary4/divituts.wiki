@@ -12,3 +12,6 @@ add_action('after_setup_theme', function(){
 ```
 http://website.com/?delete_global_presets
 ```
+
+plugin:
+[reset-divi-4-5-presets-and-option-group-presets-main.zip](https://github.com/user-attachments/files/26025570/reset-divi-4-5-presets-and-option-group-presets-main.zip)
